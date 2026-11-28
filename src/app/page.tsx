@@ -543,6 +543,42 @@ export default function HomePage() {
       </section>
 
       {/* ==============================
+          PR MOVIE SECTION
+      ============================== */}
+      <section className="py-24 px-6 bg-[#080808]">
+        <div className="max-w-5xl mx-auto">
+          <FadeInSection>
+            <div className="text-center mb-10">
+              <p className="text-[#CC2222] text-xs font-bold tracking-[0.35em] mb-4">COMPANY MOVIE</p>
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-[#F8F8F8] leading-tight"
+                style={{ fontFamily: "Noto Serif JP, serif" }}
+              >
+                セゾンを、3分で知ってください。
+              </h2>
+            </div>
+          </FadeInSection>
+          <FadeInSection delay={150}>
+            <div className="relative rounded-2xl overflow-hidden bg-black shadow-[0_0_60px_rgba(0,0,0,0.6)]"
+              style={{ aspectRatio: "16/9" }}
+            >
+              <video
+                className="w-full h-full object-cover"
+                controls
+                preload="metadata"
+                poster="/images/team/CEO2.jpeg"
+              >
+                <source src="/videos/pr-movie.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p className="text-center text-white/30 text-xs mt-4">
+              ※ 音声が出ます。ボリュームにご注意ください。
+            </p>
+          </FadeInSection>
+        </div>
+      </section>
+
+      {/* ==============================
           2 CORE SERVICES
       ============================== */}
       <section className="py-32 px-6">
