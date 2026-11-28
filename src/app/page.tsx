@@ -1086,6 +1086,34 @@ export default function HomePage() {
       </section>
 
       {/* ==============================
+          無料資料DLバナー（リード取得）
+      ============================== */}
+      <section className="py-14 px-6 bg-[#0e0e0e] border-y border-white/[0.06]">
+        <div className="max-w-4xl mx-auto">
+          <FadeInSection>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8 bg-gradient-to-r from-[#1a1a1a] to-[#1c0808] border border-[#CC2222]/20 rounded-2xl px-8 py-8">
+              <div>
+                <p className="text-[#CC2222] text-xs font-bold tracking-[0.2em] mb-2">無料プレゼント</p>
+                <h3 className="text-white font-bold text-xl sm:text-2xl mb-2" style={{ fontFamily: "Noto Serif JP, serif" }}>
+                  実際の運用で使っているテンプレート3点を無料配布中
+                </h3>
+                <p className="text-white/50 text-sm">
+                  SNS月次レポート・採用立ち上げチェックリスト・投稿カレンダー年間版
+                </p>
+              </div>
+              <Link
+                href="/note-download"
+                className="shrink-0 inline-flex items-center justify-center gap-3 bg-[#CC2222] hover:bg-[#E53333] text-white font-bold px-10 py-5 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(204,34,34,0.4)] text-base whitespace-nowrap hover:scale-105"
+              >
+                無料でもらう
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </div>
+          </FadeInSection>
+        </div>
+      </section>
+
+      {/* ==============================
           FINAL CTA
       ============================== */}
       <section className="py-24 px-6 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0a0a0a 0%, #1a0505 40%, #2a0808 60%, #0a0a0a 100%)"}}>
