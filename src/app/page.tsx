@@ -411,6 +411,7 @@ const tickerLogos = [
   { name: "M・C株式会社",         image: "/images/実績/mc-kaitai.png" },
   { name: "株式会社エルデロ",      image: "/images/実績/eldero.png" },
   { name: "WAYS",                image: "/images/実績/ways.png" },
+  { name: "足立区役所",           image: "/images/実績/adachi.png" },
 ];
 
 const results = [
