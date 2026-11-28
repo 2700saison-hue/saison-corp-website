@@ -409,6 +409,8 @@ const tickerLogos = [
   { name: "SoloptiLink",         image: "/images/実績/soloptilink.png" },
   { name: "有限会社グローイング",  image: "/images/実績/growing.png" },
   { name: "M・C株式会社",         image: "/images/実績/mc-kaitai.png" },
+  { name: "株式会社エルデロ",      image: "/images/実績/eldero.png" },
+  { name: "WAYS",                image: "/images/実績/ways.png" },
 ];
 
 const results = [
