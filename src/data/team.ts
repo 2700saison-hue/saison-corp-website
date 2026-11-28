@@ -6,7 +6,7 @@ export const teamMembers = [
     catchphrase: "行動が、最強の戦略だ。",
     bio: "東京都足立区出身。小学3年から12年間野球一筋で培った勝負魂と、早稲田大学スポーツ科学部で鍛えた科学的思考力を武器に、大学3年次に起業。「日本中の企業を変革する」という信念のもと、AI・SNS・DXを軸に累計100社以上の企業変革を牽引している。",
     domains: ["営業", "マーケティング", "経営戦略"],
-    image: "/images/team/ruruta.png",
+    image: "/images/team/CEO2.jpeg",
   },
   {
     name: "西占 小麦",

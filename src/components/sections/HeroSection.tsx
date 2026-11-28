@@ -52,7 +52,7 @@ export default function HeroSection() {
             <div>
               {/* Eyebrow */}
               <p
-                className="text-[#CC2222] text-xs font-bold tracking-[0.35em] mb-8"
+                className="text-[#CC2222] text-sm font-bold tracking-[0.25em] mb-8"
                 style={rise(0)}
               >
                 SNSマーケティング × AIシステム開発
@@ -123,6 +123,7 @@ export default function HeroSection() {
                   alt="代表取締役 古田太陽"
                   fill
                   className="object-cover object-center"
+                  style={{ filter: "brightness(1.15) contrast(1.05)" }}
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />

@@ -904,7 +904,7 @@ export default function HomePage() {
       {/* ==============================
           MISSION
       ============================== */}
-      <section className="py-40 px-6 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0a0a0a 0%, #1c0404 35%, #2e0606 55%, #0a0a0a 100%)"}}>
+      <section className="py-24 px-6 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0a0a0a 0%, #1c0404 35%, #2e0606 55%, #0a0a0a 100%)"}}>
         <div className="absolute inset-0 pointer-events-none" style={{background: "radial-gradient(ellipse 90% 70% at 50% 50%, rgba(204,34,34,0.22) 0%, transparent 70%)"}} />
         <div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full pointer-events-none" style={{background: "radial-gradient(circle, rgba(204,34,34,0.18) 0%, transparent 65%)"}} />
         <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full pointer-events-none" style={{background: "radial-gradient(circle, rgba(180,20,20,0.12) 0%, transparent 65%)"}} />
@@ -1068,7 +1068,7 @@ export default function HomePage() {
       {/* ==============================
           FINAL CTA
       ============================== */}
-      <section className="py-40 px-6 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0a0a0a 0%, #1a0505 40%, #2a0808 60%, #0a0a0a 100%)"}}>
+      <section className="py-24 px-6 relative overflow-hidden" style={{background: "linear-gradient(135deg, #0a0a0a 0%, #1a0505 40%, #2a0808 60%, #0a0a0a 100%)"}}>
         {/* 放射状グロー */}
         <div className="absolute inset-0 pointer-events-none" style={{background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(204,34,34,0.18) 0%, transparent 70%)"}} />
         {/* 左上アクセント */}

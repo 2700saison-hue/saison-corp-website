@@ -15,7 +15,7 @@ export default function FadeInSection({
   delay = 0,
   direction = "up",
 }: FadeInSectionProps) {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
 
   const transforms: Record<string, string> = {
     up: "translateY(40px)",
