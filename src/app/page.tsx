@@ -617,7 +617,7 @@ export default function HomePage() {
                 {/* Visual header */}
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src="/images/services/soloptilink-ai-v2.jpg"
+                    src="/images/services/4.jpg"
                     alt="SoloptiLink AI"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -664,7 +664,7 @@ export default function HomePage() {
                 {/* Visual header - video */}
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src="/images/services/sns-drama2-v2.jpg"
+                    src="/images/services/sns-drama.jpg"
                     alt="ドラマ型SNS動画"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
