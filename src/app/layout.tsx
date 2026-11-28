@@ -1,3 +1,6 @@
+import StatusBeacon from "../components/soloptilink/StatusBeacon";
+import ChunkRecovery from "../lib/self-recovery/ChunkRecovery";
+import ConnectionGuard from "../lib/self-recovery/ConnectionGuard";
 import type { Metadata, Viewport } from "next";
 import { Noto_Serif_JP, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
@@ -122,10 +125,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-// グローバルJSON-LD: Organization + WebSite
+// グローバルJSON-LD: Organization + LocalBusiness + WebSite
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
   "@id": `${BASE_URL}/#organization`,
   name: "株式会社セゾン",
   alternateName: "SAISON Co., Ltd.",
@@ -180,6 +183,23 @@ const organizationSchema = {
     addressCountry: "JP",
   },
   areaServed: "JP",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 35.7656,
+    longitude: 139.7976,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ],
+  priceRange: "¥¥",
+  hasMap: "https://maps.google.com/?q=東京都足立区新田3丁目37-12",
+  currenciesAccepted: "JPY",
+  paymentAccepted: "銀行振込, クレジットカード",
   serviceType: [
     "SNS運用代行",
     "AIシステム導入支援",
@@ -245,6 +265,13 @@ export default function RootLayout({
         <JsonLd data={websiteSchema} />
       </head>
       <body className="min-h-full flex flex-col bg-[#080808] text-[#F8F8F8]">
+        {/* SOLOPTILINK-STATUS-BEACON:BEGIN 生成物の状態表示(自動注入・この区間は削除しないでください) */}
+        <StatusBeacon />
+        {/* SOLOPTILINK-STATUS-BEACON:END */}
+        {/* SOLOPTILINK-SELF-RECOVERY:BEGIN 自己回復部品(自動注入・この区間は削除しないでください) */}
+        <ChunkRecovery />
+        <ConnectionGuard />
+        {/* SOLOPTILINK-SELF-RECOVERY:END */}
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">{children}</main>
