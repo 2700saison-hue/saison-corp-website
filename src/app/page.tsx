@@ -402,6 +402,11 @@ const tickerLogos = [
   { name: "DUAL",                image: "/images/実績/DUAL.png" },
   { name: "まつ屋",              image: "/images/実績/mathuya.png" },
   { name: "Floom",               image: "/images/実績/23.png" },
+  { name: "蕨商工会議所",         image: "/images/実績/warabi.png" },
+  { name: "グリーンイノベーションズHD", image: "/images/実績/greeninnovations.png" },
+  { name: "仏陀倶楽部",           image: "/images/実績/buddhaclub.png" },
+  { name: "花嫁わた",             image: "/images/実績/hanayomewata.svg" },
+  { name: "SoloptiLink",         image: "/images/実績/soloptilink.png" },
 ];
 
 const results = [
