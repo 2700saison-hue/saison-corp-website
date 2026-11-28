@@ -407,6 +407,8 @@ const tickerLogos = [
   { name: "仏陀倶楽部",           image: "/images/実績/buddhaclub.png" },
   { name: "花嫁わた",             image: "/images/実績/hanayomewata.svg" },
   { name: "SoloptiLink",         image: "/images/実績/soloptilink.png" },
+  { name: "有限会社グローイング",  image: "/images/実績/growing.png" },
+  { name: "M・C株式会社",         image: "/images/実績/mc-kaitai.png" },
 ];
 
 const results = [
