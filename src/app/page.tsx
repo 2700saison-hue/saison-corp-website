@@ -412,6 +412,16 @@ const tickerLogos = [
   { name: "株式会社エルデロ",      image: "/images/実績/eldero.png" },
   { name: "WAYS",                image: "/images/実績/ways.png" },
   { name: "足立区役所",           image: "/images/実績/adachi.png" },
+  { name: "五徳帝王道場",          image: "/images/実績/gotoku.png" },
+  { name: "三菱地所レジデンス",    image: "/images/実績/mitsubishi-residence.svg" },
+  { name: "森保染色",              image: "/images/実績/moriyasu.png" },
+  { name: "銀座deホワイトニング",  image: "/images/実績/ginza-whitening.png" },
+  { name: "株式会社ティ・カトウ",  image: "/images/実績/tkato.png" },
+  { name: "Etoile Soleil",         image: "/images/実績/etoilesoleil.png" },
+  { name: "LSIメディエンス",       image: "/images/実績/lsi.png" },
+  { name: "南浦和美容室Bloom",     image: "/images/実績/bloom.png" },
+  { name: "Unelimit Silk",         image: "/images/実績/unelimit.svg" },
+  { name: "ナナ文具",              image: "/images/実績/nanabungu.jpg" },
 ];
 
 const results = [
