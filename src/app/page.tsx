@@ -617,7 +617,7 @@ export default function HomePage() {
                 {/* Visual header */}
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src="/images/services/4.jpg"
+                    src="/images/services/drama-shoot-6200.jpg"
                     alt="SoloptiLink AI"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
