@@ -664,7 +664,7 @@ export default function HomePage() {
                 {/* Visual header - video */}
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src="/images/services/sns-drama.jpg"
+                    src="/images/services/drama-shoot1.jpg"
                     alt="ドラマ型SNS動画"
                     fill
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
