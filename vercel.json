@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "prisma generate && NEXT_PRIVATE_NO_TURBOPACK=1 next build",
+  "installCommand": "npm install"
+}
