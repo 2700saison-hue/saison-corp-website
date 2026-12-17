@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Phone, Mail, MapPin, CheckCircle, Send } from "lucide-react";
 import FadeInSection from "@/components/ui/FadeInSection";
 import { trackContactSubmit } from "@/components/seo/GoogleAnalytics";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 const SERVICES = [
   "SoloptiLink AI",
@@ -57,6 +58,9 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // ハニーポット: 人間は見えないので空のまま。ボットは自動で入力する
+  const [honeypot, setHoneypot] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -80,6 +84,19 @@ export default function ContactForm() {
     setIsSubmitting(true);
     setError("");
 
+    // ハニーポットに値が入っていたらボット確定
+    if (honeypot) {
+      setIsSubmitting(false);
+      return;
+    }
+
+    // Turnstileトークン未取得なら送信ブロック
+    if (!turnstileToken) {
+      setError("人間確認が完了していません。少し待ってから再度お試しください。");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const payload = {
         companyName: form.companyName,
@@ -92,6 +109,7 @@ export default function ContactForm() {
         budget: form.budget || undefined,
         contactPref: form.contactPref || undefined,
         message: form.message,
+        turnstileToken,
       };
 
       const res = await fetch("/api/contact", {
@@ -398,6 +416,34 @@ export default function ContactForm() {
                     placeholder="お気軽にご相談内容をお書きください"
                     className="w-full bg-[#141414] border border-white/[0.08] rounded-xl px-4 py-3 text-[#F8F8F8] text-sm placeholder-white/20 focus:outline-none focus:border-[#CC2222] transition-colors resize-none"
                   />
+                </div>
+
+                {/* ハニーポット: CSSで非表示。ボットはここに入力するので検出できる */}
+                <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                  <label htmlFor="website_url">ウェブサイト（入力しないでください）</label>
+                  <input
+                    type="text"
+                    id="website_url"
+                    name="website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
+                {/* Cloudflare Turnstile 人間確認 */}
+                <div>
+                  <Turnstile
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA"}
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken(null)}
+                    onError={() => setTurnstileToken(null)}
+                    options={{ theme: "dark", language: "ja" }}
+                  />
+                  {!turnstileToken && (
+                    <p className="text-white/30 text-xs mt-2">人間確認中... チェックが完了してから送信できます</p>
+                  )}
                 </div>
 
                 {error && <p className="text-[#CC2222] text-sm">{error}</p>}

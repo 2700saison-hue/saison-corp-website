@@ -96,11 +96,31 @@ function sanitizeStr(value: unknown, maxLen: number): string {
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
 const PHONE_REGEX = /^[\d\-\+\(\)\s]*$/;
 
+// ── Cloudflare Turnstile 検証 ────────────────────────────────
+async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  // 環境変数未設定 or テスト用シークレット(1x...AA)はスキップ
+  if (!secret || secret.startsWith("1x0000000000000000000")) return true;
+
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+    });
+    const data = await res.json() as { success: boolean };
+    return data.success === true;
+  } catch {
+    return true; // Cloudflare側障害の場合は通す（フェイルオープン）
+  }
+}
+
 // 許可するフィールドのみ（マスアサインメント防止）
 const ALLOWED_FIELDS = [
   "name", "companyName", "email", "phone",
   "service", "consultationType", "message",
   "position", "challenge", "budget", "contactPref",
+  "turnstileToken",
 ] as const;
 type AllowedField = (typeof ALLOWED_FIELDS)[number];
 
@@ -125,6 +145,16 @@ export async function POST(req: NextRequest) {
       rawBody = await req.json();
     } catch {
       return NextResponse.json({ ok: false, error: "リクエストが不正です" }, { status: 400 });
+    }
+
+    // ── Turnstile人間確認 ────────────────────────────────────
+    const turnstileToken = typeof rawBody.turnstileToken === "string" ? rawBody.turnstileToken : "";
+    const isTurnstileValid = await verifyTurnstile(turnstileToken, ip);
+    if (!isTurnstileValid) {
+      return NextResponse.json(
+        { ok: false, error: "人間確認に失敗しました。ページを再読み込みしてお試しください。" },
+        { status: 403 }
+      );
     }
 
     // ── フィールドホワイトリスト（許可フィールドのみ抽出） ────
