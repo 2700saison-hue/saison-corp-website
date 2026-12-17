@@ -24,6 +24,23 @@ const SOURCE_LABELS: Record<string, string> = {
   direct: "note / 経路不明（直接アクセス）",
 };
 
+// ── Cloudflare Turnstile 検証 ────────────────────────────────
+async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret || secret.startsWith("1x0000000000000000000")) return true;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+    });
+    const data = await res.json() as { success: boolean };
+    return data.success === true;
+  } catch {
+    return true;
+  }
+}
+
 // ── レート制限（IPごとに1時間5回まで） ──────────────────────
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_MAX = 5;
@@ -98,6 +115,16 @@ export async function POST(req: NextRequest) {
       rawBody = await req.json();
     } catch {
       return NextResponse.json({ ok: false, error: "リクエストが不正です" }, { status: 400 });
+    }
+
+    // Turnstile検証
+    const turnstileToken = typeof rawBody.turnstileToken === "string" ? rawBody.turnstileToken : "";
+    const isTurnstileValid = await verifyTurnstile(turnstileToken, ip);
+    if (!isTurnstileValid) {
+      return NextResponse.json(
+        { ok: false, error: "人間確認に失敗しました。ページを再読み込みしてお試しください。" },
+        { status: 403 }
+      );
     }
 
     const companyName = sanitizeStr(rawBody.companyName, 200);

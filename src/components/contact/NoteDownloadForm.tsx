@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Send, FileText } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
 import FadeInSection from "@/components/ui/FadeInSection";
 
 const DOCUMENTS = [
@@ -27,6 +28,8 @@ export default function NoteDownloadForm() {
   const [source, setSource] = useState("direct");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
 
   // どの記事シリーズから来たかを記録する（利用者の入力は増やさない）
   useEffect(() => {
@@ -41,11 +44,21 @@ export default function NoteDownloadForm() {
     setIsSubmitting(true);
     setError("");
 
+    if (honeypot) {
+      setIsSubmitting(false);
+      return;
+    }
+    if (!turnstileToken) {
+      setError("人間確認が完了していません。少し待ってから再度お試しください。");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/note-download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ companyName, email, source }),
+        body: JSON.stringify({ companyName, email, source, turnstileToken }),
       });
 
       if (!res.ok) throw new Error("送信に失敗しました");
@@ -151,11 +164,31 @@ export default function NoteDownloadForm() {
                 {/* 流入元の記録（利用者には見えません） */}
                 <input type="hidden" name="source" value={source} />
 
+                {/* ハニーポット */}
+                <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                  <label htmlFor="nd_website_url">ウェブサイト（入力しないでください）</label>
+                  <input type="text" id="nd_website_url" name="nd_website_url" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                </div>
+
+                {/* Cloudflare Turnstile */}
+                <div>
+                  <Turnstile
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA"}
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken(null)}
+                    onError={() => setTurnstileToken(null)}
+                    options={{ theme: "dark", language: "ja" }}
+                  />
+                  {!turnstileToken && (
+                    <p className="text-white/30 text-xs mt-2">人間確認中...</p>
+                  )}
+                </div>
+
                 {error && <p className="text-[#CC2222] text-sm">{error}</p>}
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !turnstileToken}
                   className="w-full inline-flex items-center justify-center gap-3 bg-[#CC2222] hover:bg-[#E53333] text-white font-bold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(204,34,34,0.4)] text-base disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
