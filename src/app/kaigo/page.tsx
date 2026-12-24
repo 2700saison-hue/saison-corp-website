@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { UserPlus, Wallet, PauseCircle, Clock, ShieldQuestion, Sprout, CalendarDays, CheckCheck, Video, Check } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
-import SectionHeader from "@/components/ui/SectionHeader";
-import ContactForm from "@/components/contact/ContactForm";
-import { KaigoFaq, KaigoGuideLinks, crumbLd, faqLd } from "@/components/kaigo/KaigoParts";
+import KaigoForm from "@/components/kaigo/KaigoForm";
+import { HeroIllustration } from "@/components/kaigo/Illustrations";
+import { ContactButtons, Heading, KaigoFaq, KaigoGuideLinks, crumbLd, faqLd } from "@/components/kaigo/KaigoParts";
 
 const URL = "https://seasonsezon.co.jp/kaigo";
 const TITLE = "介護施設のSNS運用代行｜職員採用と利用者募集を支援";
@@ -24,27 +26,25 @@ export const metadata: Metadata = {
 };
 
 const problems = [
-  "求人を出しても応募が来ない",
-  "人材紹介の手数料が重い",
-  "SNSのアカウントはあるが、更新が止まっている",
-  "忙しくて、撮影や投稿を担当する人がいない",
-  "利用者の写真の扱いが不安で、投稿できない",
-  "施設の良さが、地域やご家族に伝わっていない",
+  { icon: UserPlus, t: "求人を出しても、応募が来ない" },
+  { icon: Wallet, t: "人材紹介の手数料が重い" },
+  { icon: PauseCircle, t: "SNSを作ったけれど、止まっている" },
+  { icon: Clock, t: "忙しくて、担当できる人がいない" },
+  { icon: ShieldQuestion, t: "利用者さんの写真が不安で、出せない" },
+  { icon: Sprout, t: "施設の良さが、伝わっていない" },
 ];
 
-const points = [
-  { t: "現場の手を止めない", d: "企画、撮影、編集、投稿、分析までまとめてお引き受けします。施設には撮影の日程調整と内容の確認をお願いします。" },
-  { t: "顔を出さずに運用できる", d: "役者が演じるドラマ型の短い動画なら、利用者や職員の顔を出さずに職場の雰囲気を伝えられます。" },
-  { t: "プライバシーに配慮する", d: "撮影してよい範囲と同意の確認を最初に決めます。公開前に施設の確認を受けます。" },
-  { t: "1日の撮影で複数本", d: "まとめて撮影するため、撮影のための時間を何度も空ける必要がありません。" },
+const yours = [
+  { icon: CalendarDays, t: "撮影の日を決める", d: "ご都合のよい日をお聞きします。まとめて撮るので、何度も時間を空ける必要はありません。" },
+  { icon: CheckCheck, t: "できた動画を確認する", d: "公開する前に見ていただきます。確認の担当を1人決めてください。" },
 ];
 
 const flow = [
-  ["無料相談", "採用か利用者募集か、今困っていることを伺います。"],
-  ["ご提案", "媒体、投稿の本数、費用をご提示します。"],
-  ["撮影の準備", "台本と、撮影してよい範囲・同意を確認します。"],
-  ["撮影・編集・投稿", "確認していただいた内容を公開します。"],
-  ["毎月の振り返り", "数字を見て、次の投稿を直します。"],
+  ["お電話・フォームで相談", "今困っていることを、そのままお話しください。"],
+  ["ご提案", "何をどのくらい出すか、費用はいくらかをお伝えします。"],
+  ["撮影の準備", "台本と、撮ってよい場所・人を一緒に確認します。"],
+  ["撮影して、投稿", "確認していただいた内容を公開します。"],
+  ["月に1回の振り返り", "どれくらい見られたかを確かめて、次を直します。"],
 ];
 
 const faqs = [
@@ -69,87 +69,153 @@ const serviceLd = {
 
 export default function KaigoPage() {
   return (
-    <div className="min-h-screen bg-[#080808]">
+    <>
       <JsonLd data={serviceLd} />
       <JsonLd data={faqLd(faqs)} />
       <JsonLd data={crumbLd([["介護施設の方へ", "/kaigo"]])} />
 
-      <section className="pt-36 pb-20 px-6 text-center">
-        <p className="text-[#CC2222] text-xs font-bold tracking-[0.3em] mb-6">介護施設・介護事業所の方へ</p>
-        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight mb-6" style={{ fontFamily: "Noto Serif JP, serif" }}>
-          介護施設のSNS運用代行
-        </h1>
-        <p className="text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
-          株式会社セゾンは、介護施設の職員採用と利用者募集のためのSNS運用を代行します。
-          企画・撮影・編集・投稿・分析まで一括で、月額10万円から。顔を出さない運用もできます。
-        </p>
-        <a href="#soudan" className="inline-block bg-[#CC2222] hover:bg-[#E53333] text-white font-bold px-10 py-4 rounded-full transition-colors">
-          無料で相談する
-        </a>
-      </section>
-
-      <section className="py-20 px-6 max-w-5xl mx-auto">
-        <SectionHeader title="こんなお悩みはありませんか" />
-        <ul className="grid sm:grid-cols-2 gap-4">
-          {problems.map((p) => (
-            <li key={p} className="bg-[#0f0f0f] border border-white/5 rounded-xl p-5 text-white/80 text-sm">{p}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="py-20 px-6 max-w-5xl mx-auto">
-        <SectionHeader title="セゾンの進め方の特長" />
-        <div className="grid sm:grid-cols-2 gap-5">
-          {points.map((p) => (
-            <div key={p.t} className="bg-[#0f0f0f] border border-white/5 rounded-2xl p-7">
-              <h3 className="text-white font-bold text-lg mb-3">{p.t}</h3>
-              <p className="text-white/60 text-sm leading-relaxed">{p.d}</p>
-            </div>
-          ))}
+      <section className="px-5 pt-28 pb-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <div className="text-center lg:text-left">
+            <h1 className="font-black leading-snug">
+              <span className="mb-5 inline-block rounded-full bg-[#E4F0E4] px-5 py-1 text-sm font-bold text-[#3F6B4E]">介護施設のSNS運用代行</span>
+              <span className="block text-[32px] sm:text-5xl">施設のあたたかさを、<br />まだ知らない人へ。</span>
+            </h1>
+            <p className="mt-6 text-[#6B5D50]">
+              インスタグラムやTikTokの動画づくりから投稿まで、私たちがまとめてお引き受けします。
+              職員の募集や、利用者さんの募集にお使いいただけます。
+            </p>
+            <p className="my-5 font-bold">パソコンやスマホが苦手でも、大丈夫です。</p>
+            <div className="flex justify-center lg:justify-start"><ContactButtons /></div>
+            <p className="mt-3 text-sm text-[#6B5D50]">ご相談は無料です</p>
+          </div>
+          <HeroIllustration className="mx-auto w-full max-w-xl" />
         </div>
       </section>
 
-      <section className="py-20 px-6 max-w-3xl mx-auto">
-        <SectionHeader title="支援事例" />
-        <div className="bg-[#0f0f0f] border border-[#CC2222]/30 rounded-2xl p-8 text-center">
-          <p className="text-white/60 text-sm mb-2">株式会社マザアス様（介護・サービス）</p>
-          <p className="text-white text-xl sm:text-2xl font-black leading-relaxed">7か月で1万フォロワー、毎月3〜5件の採用応募</p>
-          <p className="text-white/40 text-xs mt-4">成果は施設の地域や条件によって異なります。</p>
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Heading>こんなこと、ありませんか？</Heading>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {problems.map(({ icon: Icon, t }) => (
+              <li key={t} className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-[0_4px_20px_rgba(120,90,60,0.08)] lg:flex-col lg:text-center">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FCEBDA] text-[#B8532B]"><Icon className="h-7 w-7" /></span>
+                <span className="font-bold leading-relaxed">{t}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="py-20 px-6 max-w-3xl mx-auto">
-        <SectionHeader title="ご相談から投稿まで" />
-        <ol className="space-y-4">
-          {flow.map(([t, d], i) => (
-            <li key={t} className="flex gap-5 bg-[#0f0f0f] border border-white/5 rounded-xl p-5">
-              <span className="text-[#CC2222] font-black">{i + 1}</span>
-              <div>
-                <h3 className="text-white font-bold mb-1">{t}</h3>
-                <p className="text-white/60 text-sm">{d}</p>
+      <section className="bg-[#EAF3E8] px-5 py-16">
+        <div className="mx-auto max-w-4xl">
+          <Heading note="企画、撮影、編集、投稿、数字の確認は、私たちが行います。">施設にお願いするのは、<br className="sm:hidden" />2つだけ</Heading>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {yours.map(({ icon: Icon, t, d }, i) => (
+              <div key={t} className="rounded-3xl bg-white p-7 text-center">
+                <span className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#E4F0E4] text-[#3F6B4E]"><Icon className="h-10 w-10" /></span>
+                <h3 className="mb-2 text-xl font-black">{i + 1}. {t}</h3>
+                <p className="text-base text-[#6B5D50]">{d}</p>
               </div>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="py-20 px-6 max-w-5xl mx-auto">
-        <SectionHeader title="介護施設のSNSお役立ち情報" />
-        <KaigoGuideLinks />
+      <section className="px-5 py-16">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2">
+          <figure>
+            <Image src="/images/kaigo/satsuei.jpg" alt="照明とカメラを使ったセゾンの撮影の様子" width={1400} height={1050} sizes="(min-width: 1024px) 500px, 100vw" className="rounded-[2rem] shadow-[0_8px_30px_rgba(120,90,60,0.18)]" />
+            <figcaption className="mt-3 text-center text-sm text-[#6B5D50]">当社の撮影の様子</figcaption>
+          </figure>
+          <div>
+            <h2 className="mb-5 flex items-center gap-3 text-[26px] font-black leading-snug sm:text-3xl"><Video className="h-8 w-8 shrink-0 text-[#B8532B]" />撮影は、私たちが伺います</h2>
+            <p className="mb-5 text-[#6B5D50]">カメラや照明は持っていきます。撮り方を覚える必要はありません。</p>
+            <ul className="space-y-3">
+              {["顔を出さなくても作れます（役者が演じるドラマの形）", "撮ってよい場所と人は、最初に一緒に決めます", "全国の施設に伺います"].map((t) => (
+                <li key={t} className="flex gap-3 font-bold"><Check className="mt-1.5 h-5 w-5 shrink-0 text-[#4F7F5E]" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section className="py-20 px-6 max-w-3xl mx-auto">
-        <SectionHeader title="よくある質問" />
-        <KaigoFaq faqs={faqs} />
-        <p className="text-center text-white/50 text-sm mt-8">
-          サービス全体の内容は<Link href="/service/sns" className="text-[#CC2222] underline">SNS運用代行のページ</Link>をご覧ください。
-        </p>
+      <section className="bg-[#FCEBDA] px-5 py-16">
+        <div className="mx-auto max-w-4xl">
+          <Heading>お手伝いした施設の例</Heading>
+          <div className="grid items-center gap-8 rounded-[2rem] bg-white p-7 sm:grid-cols-[200px_1fr] sm:p-10">
+            <Image src="/images/account/mazasu2.png" alt="マザアス様の動画一覧の画面" width={1080} height={1920} sizes="200px" className="mx-auto w-44" />
+            <div className="text-center sm:text-left">
+              <p className="text-sm text-[#6B5D50]">株式会社マザアス様（介護・サービス）</p>
+              <p className="mt-4">始めて7か月で</p>
+              <p className="text-3xl font-black text-[#B8532B] sm:text-4xl">1万フォロワー</p>
+              <p className="mt-3">採用の応募が</p>
+              <p className="text-3xl font-black text-[#B8532B] sm:text-4xl">毎月3〜5件</p>
+              <p className="mt-5 text-sm text-[#6B5D50]">成果は施設の地域や条件によって異なります。</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <div id="soudan" className="scroll-mt-24 pt-20">
-        <SectionHeader title="無料相談" subtitle="「何から始めればよいか分からない」という段階でもご相談ください。" />
-        <ContactForm source="介護施設ページ" defaultServices={["ドラマ型SNS動画"]} />
-      </div>
-    </div>
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <Heading>費用のこと</Heading>
+          <p className="font-bold">動画づくりから投稿まで、まとめて</p>
+          <p className="my-2 text-4xl font-black sm:text-5xl">月額<span className="text-[#B8532B]">10万円</span>から</p>
+          <p className="text-[#6B5D50]">出す本数などで変わります。始める前に、お見積もりをお見せします。</p>
+        </div>
+      </section>
+
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-3xl">
+          <Heading>ご相談から投稿まで</Heading>
+          <ol>
+            {flow.map(([t, d], i) => (
+              <li key={t} className="relative flex gap-5 pb-6 last:pb-0">
+                {i < flow.length - 1 && <span className="absolute left-6 top-12 bottom-0 w-1 bg-[#F6D9B8]" />}
+                <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-[#B8532B] text-xl font-black text-white">{i + 1}</span>
+                <div className="flex-1 rounded-3xl bg-white p-5 shadow-[0_4px_20px_rgba(120,90,60,0.08)]">
+                  <h3 className="font-black">{t}</h3>
+                  <p className="text-base text-[#6B5D50]">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-3xl">
+          <Heading note="聞きたいところを押すと、答えが出ます。">よくある質問</Heading>
+          <KaigoFaq faqs={faqs} />
+        </div>
+      </section>
+
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Heading>読みもの</Heading>
+          <KaigoGuideLinks />
+          <p className="mt-8 text-center text-sm text-[#6B5D50]">
+            サービス全体の内容は<Link href="/service/sns" className="text-[#B8532B] underline">SNS運用代行のページ</Link>をご覧ください。
+          </p>
+        </div>
+      </section>
+
+      <section id="soudan" className="scroll-mt-20 bg-[#EAF3E8] px-5 py-16">
+        <div className="mx-auto max-w-2xl">
+          <Heading note="「何から始めればよいか分からない」でも大丈夫です。">まずは、無料でご相談ください</Heading>
+          <div className="mb-8 flex justify-center">
+            <a href="tel:090-1251-6837" className="text-center">
+              <span className="block text-sm font-bold">お電話が早い方はこちら</span>
+              <span className="block text-3xl font-black text-[#B8532B] underline underline-offset-4">090-1251-6837</span>
+            </a>
+          </div>
+          <KaigoForm />
+          <p className="mt-6 text-center text-sm text-[#6B5D50]">
+            株式会社セゾン（東京都足立区新田3-37-12-708）<br />info@seasonsezon.co.jp
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

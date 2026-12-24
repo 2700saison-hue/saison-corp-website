@@ -37,6 +37,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  // 介護施設向けのページは明るい配色にする
+  const light = pathname.startsWith("/kaigo");
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -52,7 +54,9 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
+        light
+          ? "bg-[#FBF7F0]/95 backdrop-blur-md border-b border-[#EADFCE]"
+          : isScrolled
           ? "bg-[#080808]/95 backdrop-blur-md border-b border-white/5 shadow-lg shadow-black/30"
           : "bg-transparent"
       }`}
@@ -62,7 +66,7 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <Image
-              src="/images/logos/logo-picaai.png"
+              src={light ? "/images/kaigo/logo.png" : "/images/logos/logo-picaai.png"}
               alt="株式会社セゾン"
               width={160}
               height={60}
@@ -85,7 +89,7 @@ export default function Header() {
                   className={`flex items-center gap-1 px-5 py-3 text-sm font-medium tracking-wide transition-colors duration-200 rounded-lg ${
                     pathname.startsWith(item.href)
                       ? "text-[#CC2222]"
-                      : "text-white/70 hover:text-white hover:bg-white/[0.04]"
+                      : light ? "text-[#453A30] hover:bg-[#453A30]/5" : "text-white/70 hover:text-white hover:bg-white/[0.04]"
                   }`}
                 >
                   {item.label}
@@ -116,7 +120,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="px-8 py-3.5 bg-[#CC2222] text-white text-sm font-bold tracking-wider rounded-full hover:bg-[#E53333] transition-all duration-300 hover:shadow-[0_0_25px_rgba(204,34,34,0.4)] hover:scale-105"
+              className="px-8 py-3.5 whitespace-nowrap bg-[#CC2222] text-white text-sm font-bold tracking-wider rounded-full hover:bg-[#E53333] transition-all duration-300 hover:shadow-[0_0_25px_rgba(204,34,34,0.4)] hover:scale-105"
             >
               お問い合わせ
             </Link>
@@ -124,7 +128,7 @@ export default function Header() {
 
           {/* Mobile menu button */}
           <button
-            className="lg:hidden text-white/70 hover:text-white p-2"
+            className={`lg:hidden p-2 ${light ? "text-[#453A30]" : "text-white/70 hover:text-white"}`}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="メニューを開く"
           >

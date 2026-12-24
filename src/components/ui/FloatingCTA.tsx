@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { trackPhoneClick, trackCTAClick } from "@/components/seo/GoogleAnalytics";
 
 export default function FloatingCTA() {
   const [visible, setVisible] = useState(false);
+
+  const kaigo = usePathname().startsWith("/kaigo");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +21,22 @@ export default function FloatingCTA() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // 介護施設向けのページは、電話とフォームを大きく並べる
+  if (kaigo) {
+    return (
+      <div className={`fixed bottom-0 left-0 right-0 z-50 border-t border-[#EADFCE] bg-[#FBF7F0]/95 p-2 transition-all duration-500 ${visible ? "" : "invisible translate-y-full"}`}>
+        <div className="mx-auto flex max-w-xl gap-2">
+          <a href="tel:090-1251-6837" onClick={() => trackPhoneClick()} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#B8532B] font-bold text-white">
+            <Phone className="h-5 w-5" />電話する
+          </a>
+          <Link href="/kaigo#soudan" onClick={() => trackCTAClick("floating_cta_kaigo")} className="flex h-12 flex-1 items-center justify-center rounded-full border-2 border-[#B8532B] bg-white font-bold text-[#B8532B]">
+            文章で相談する
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

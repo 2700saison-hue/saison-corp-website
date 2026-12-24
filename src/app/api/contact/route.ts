@@ -48,12 +48,12 @@ const SALES_KEYWORDS: { pattern: RegExp; score: number }[] = [
   { pattern: /セールス|営業.*ご連絡/u, score: 1 },
 ];
 
-function detectSalesEmail(text: string): boolean {
+function detectSalesEmail(text: string, threshold = 2): boolean {
   const combined = text.toLowerCase();
   let score = 0;
   for (const { pattern, score: s } of SALES_KEYWORDS) {
     if (pattern.test(combined)) score += s;
-    if (score >= 2) return true;
+    if (score >= threshold) return true;
   }
   return false;
 }
@@ -188,7 +188,9 @@ export async function POST(req: NextRequest) {
 
     // ── 営業メール判定 ────────────────────────────────────────
     const searchText = [body.message, body.companyName, body.name].filter(Boolean).join(" ");
-    const isSales = detectSalesEmail(searchText);
+    // 介護施設ページの相談は「人材紹介の費用が重い」などの悩みを書くので、基準を1段ゆるくする
+    const fromKaigo = body.service?.includes("介護施設ページから") ?? false;
+    const isSales = detectSalesEmail(searchText, fromKaigo ? 3 : 2);
 
     // ── DB保存（失敗してもメール通知は継続） ──────────────────
     try {

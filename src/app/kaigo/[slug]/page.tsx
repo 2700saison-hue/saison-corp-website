@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { kaigoGuides, KAIGO_UPDATED } from "@/data/kaigo";
-import { KaigoFaq, KaigoGuideLinks, crumbLd, faqLd } from "@/components/kaigo/KaigoParts";
+import { ContactButtons, KaigoFaq, KaigoGuideLinks, crumbLd, faqLd } from "@/components/kaigo/KaigoParts";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +32,7 @@ export default async function KaigoGuidePage({ params }: Props) {
   if (!g) notFound();
   const url = `https://seasonsezon.co.jp/kaigo/${g.slug}`;
   return (
-    <div className="min-h-screen bg-[#080808] pt-36 pb-24 px-6">
+    <div className="pt-28 pb-20 px-5">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -50,22 +50,22 @@ export default async function KaigoGuidePage({ params }: Props) {
       <JsonLd data={crumbLd([["介護施設の方へ", "/kaigo"], [g.label, `/kaigo/${g.slug}`]])} />
 
       <article className="max-w-3xl mx-auto">
-        <p className="text-sm text-white/40 mb-6">
-          <Link href="/kaigo" className="text-[#CC2222]">介護施設の方へ</Link> / {g.label}
+        <p className="text-sm text-[#8A7B6C] mb-6">
+          <Link href="/kaigo" className="text-[#B8532B] underline">介護施設の方へ</Link> / {g.label}
         </p>
-        <h1 className="text-2xl sm:text-4xl font-black text-white leading-snug mb-4" style={{ fontFamily: "Noto Serif JP, serif" }}>
+        <h1 className="text-2xl sm:text-4xl font-black leading-snug mb-4">
           {g.title}
         </h1>
-        <p className="text-white/30 text-xs mb-8">更新日 {KAIGO_UPDATED}／株式会社セゾン</p>
-        <p className="text-white/80 leading-loose mb-12">{g.lead}</p>
+        <p className="text-[#8A7B6C] text-xs mb-8">更新日 {KAIGO_UPDATED}／株式会社セゾン</p>
+        <p className="rounded-3xl bg-[#FCEBDA] p-6 mb-12 font-bold">{g.lead}</p>
         {g.sections.map((s) => (
           <section key={s.h2} className="mb-12">
-            <h2 className="text-xl font-bold text-white border-l-4 border-[#CC2222] pl-4 mb-5">{s.h2}</h2>
+            <h2 className="text-xl font-black border-l-8 rounded-sm border-[#F4B183] pl-4 mb-5 leading-snug">{s.h2}</h2>
             {s.body?.map((p) => (
-              <p key={p} className="text-white/70 leading-loose mb-4">{p}</p>
+              <p key={p} className="mb-4">{p}</p>
             ))}
             {s.list && (
-              <ul className="list-disc pl-5 space-y-2 text-white/70 leading-relaxed">
+              <ul className="list-disc space-y-2 rounded-3xl bg-white py-6 pl-10 pr-6 marker:text-[#4F7F5E]">
                 {s.list.map((l) => (
                   <li key={l}>{l}</li>
                 ))}
@@ -73,13 +73,11 @@ export default async function KaigoGuidePage({ params }: Props) {
             )}
           </section>
         ))}
-        <h2 className="text-xl font-bold text-white mb-5">よくある質問</h2>
+        <h2 className="text-xl font-black mb-5">よくある質問</h2>
         <KaigoFaq faqs={g.faqs} />
-        <div className="my-14 bg-[#141414] border border-[#CC2222]/30 rounded-2xl p-8 text-center">
-          <p className="text-white font-bold mb-5">介護施設のSNS運用のご相談は無料です</p>
-          <Link href="/kaigo#soudan" className="inline-block bg-[#CC2222] hover:bg-[#E53333] text-white font-bold px-8 py-3 rounded-full">
-            無料で相談する
-          </Link>
+        <div className="my-14 rounded-3xl bg-[#EAF3E8] p-7 text-center">
+          <p className="mb-5 text-lg font-black">介護施設のSNSのご相談は、無料です</p>
+          <ContactButtons formHref="/kaigo#soudan" center />
         </div>
       </article>
       <div className="max-w-5xl mx-auto">
