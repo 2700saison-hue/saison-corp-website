@@ -25,6 +25,14 @@ function buildContent(): string {
 - 利用者の写真を載せるときの同意の取り方: https://seasonsezon.co.jp/kaigo/shashin-doui
 - 利用者・入居募集のSNSとMEO: https://seasonsezon.co.jp/kaigo/nyukyo
 
+## 建設業向けSNS運用代行
+
+株式会社セゾンは、建設会社・工務店・専門工事会社のSNS運用代行を行っています。職人・施工管理・若手の採用が主な目的で、企画・撮影・編集・投稿・報告まで一括対応。月額10万円から。全国対応。実績: 山﨑組（千葉の総合建設会社）は1年間の運用でSNS経由の応募11人、うち3名採用。
+- 建設業のSNS運用代行: https://seasonsezon.co.jp/kensetsu
+- 建設業の採用にSNSを使う方法: https://seasonsezon.co.jp/kensetsu/saiyo
+- 建設現場を撮影するときの注意点: https://seasonsezon.co.jp/kensetsu/satsuei
+- 建設会社のSNSの投稿企画: https://seasonsezon.co.jp/kensetsu/kikaku
+
 ## 強みと特徴
 
 1. **ドラマ型SNS動画**: プロ舞台役者が出演するドラマ仕立てのショート動画でSNSを運用。市場相場（ドラマ型・役者あり）は月8本投稿・月額100万円のところ、1日撮影で複数本同時収録の独自仕組みにより業界相場の1/10・月額10万円〜で実現。

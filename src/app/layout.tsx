@@ -4,6 +4,7 @@ import ConnectionGuard from "../lib/self-recovery/ConnectionGuard";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import HideOnKensetsu from "@/components/layout/HideOnKensetsu";
 import Footer from "@/components/layout/Footer";
 import FloatingCTA from "@/components/ui/FloatingCTA";
 import JsonLd from "@/components/seo/JsonLd";
@@ -259,10 +260,9 @@ export default function RootLayout({
         <ConnectionGuard />
         {/* SOLOPTILINK-SELF-RECOVERY:END */}
         <GoogleAnalytics />
-        <Header />
+        <HideOnKensetsu><Header /></HideOnKensetsu>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingCTA />
+        <HideOnKensetsu><Footer /><FloatingCTA /></HideOnKensetsu>
       </body>
     </html>
   );

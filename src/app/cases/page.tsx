@@ -64,7 +64,7 @@ const reviewsSchema = {
           provider: { "@type": "Organization", name: "株式会社セゾン" },
         },
         author: { "@type": "Organization", name: "山﨑組", description: "建設・施工会社" },
-        reviewBody: "フォロワーが349人から11,287人に増加（32倍）し、採用費を年間120万円削減できました。ドラマ型の動画が若い求職者に刺さり、毎月コンスタントに採用応募が来るようになりました。",
+        reviewBody: "1年間の運用で総フォロワー数が349人から11,287人に増加（32倍）し、採用費を年間120万円削減。SNS経由の応募が11人、うち3名の採用につながりました。",
         reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5 },
       },
     },

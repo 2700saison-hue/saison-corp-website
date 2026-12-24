@@ -188,9 +188,9 @@ export async function POST(req: NextRequest) {
 
     // ── 営業メール判定 ────────────────────────────────────────
     const searchText = [body.message, body.companyName, body.name].filter(Boolean).join(" ");
-    // 介護施設ページの相談は「人材紹介の費用が重い」などの悩みを書くので、基準を1段ゆるくする
-    const fromKaigo = body.service?.includes("介護施設ページから") ?? false;
-    const isSales = detectSalesEmail(searchText, fromKaigo ? 3 : 2);
+    // 介護施設・建設業ページの相談は「人材紹介の費用が重い」などの悩みを書くので、基準を1段ゆるくする
+    const fromSpecial = /(介護施設|建設業)ページから/.test(body.service ?? "");
+    const isSales = detectSalesEmail(searchText, fromSpecial ? 3 : 2);
 
     // ── DB保存（失敗してもメール通知は継続） ──────────────────
     try {

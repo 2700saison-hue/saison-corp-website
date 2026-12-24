@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { casesData } from "@/data/cases";
 import { columnsData } from "@/data/columns";
 import { kaigoGuides, KAIGO_UPDATED } from "@/data/kaigo";
+import { kensetsuGuides, KENSETSU_UPDATED } from "@/data/kensetsu";
 
 const BASE_URL = "https://seasonsezon.co.jp";
 
@@ -99,6 +100,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(KAIGO_UPDATED),
       changeFrequency: "monthly" as const,
       priority: path === "/kaigo" ? 0.9 : 0.8,
+    })),
+    // 建設業向け
+    ...["/kensetsu", ...kensetsuGuides.map((g) => `/kensetsu/${g.slug}`)].map((path) => ({
+      url: `${BASE_URL}${path}`,
+      lastModified: new Date(KENSETSU_UPDATED),
+      changeFrequency: "monthly" as const,
+      priority: path === "/kensetsu" ? 0.9 : 0.8,
     })),
     // 導入事例
     {

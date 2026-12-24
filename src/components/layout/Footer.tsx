@@ -22,6 +22,7 @@ const footerLinks = {
     { label: "補助金・助成金支援", href: "/service/subsidy" },
     { label: "SNS・AI研修", href: "/service/training" },
     { label: "介護施設のSNS運用代行", href: "/kaigo" },
+    { label: "建設業のSNS運用代行", href: "/kensetsu" },
   ],
   その他: [
     { label: "導入事例", href: "/cases" },
