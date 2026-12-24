@@ -1,3 +1,4 @@
+import { retiredColumns } from "./retired-columns";
 import type { ColumnData } from "./columns";
 
 export interface ColumnMeta {
@@ -389,4 +390,8 @@ export const columnsMeta: ColumnMeta[] = [
 
 export function getColumnMeta(slug: string): ColumnMeta | undefined {
   return columnsMeta.find((c) => c.slug === slug);
+}
+
+for (let i = columnsMeta.length - 1; i >= 0; i--) {
+  if (retiredColumns.includes(columnsMeta[i].slug)) columnsMeta.splice(i, 1);
 }

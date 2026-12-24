@@ -1,3 +1,4 @@
+import { retiredColumns } from "./src/data/retired-columns";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -33,6 +34,12 @@ const nextConfig: NextConfig = {
   },
   // 旧ドメイン → 新ドメイン 301リダイレクト（SEOパワー引き継ぎ）
   async redirects() {
+    // 非公開にした記事は介護施設向けページへ送る
+    const retired = retiredColumns.map((slug) => ({
+      source: `/column/${slug}`,
+      destination: "/kaigo",
+      permanent: false,
+    }));
     // 経路別の短いURL。どこから来たかをGA4で見分ける
     const tracked = [
       ["ig", "instagram", "social"],
@@ -47,6 +54,7 @@ const nextConfig: NextConfig = {
       permanent: false,
     }));
     return [
+      ...retired,
       ...tracked,
       // seasonsezon.com → seasonsezon.co.jp（www なし）
       {

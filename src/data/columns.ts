@@ -1,3 +1,4 @@
+import { retiredColumns } from "./retired-columns";
 export interface ColumnFaq {
   q: string;
   a: string;
@@ -17048,3 +17049,7 @@ export const COLUMN_CATEGORY_LABELS: Record<ColumnData["category"], string> = {
   subsidy: "補助金・助成金",
   case: "事例紹介",
 };
+
+for (let i = columnsData.length - 1; i >= 0; i--) {
+  if (retiredColumns.includes(columnsData[i].slug)) columnsData.splice(i, 1);
+}
