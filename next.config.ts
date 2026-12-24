@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
     const csp = [
       "default-src 'self'",
       // スクリプト: 自サイト・GA・GTM・JSON-LDインライン
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com",
       // スタイル: 自サイト・Tailwindインライン・Googleフォント
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       // フォント
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
       // 画像: 自サイト・YouTube・WordPress・GA
       "img-src 'self' data: blob: https://img.youtube.com https://s0.wordpress.com https://*.googletagmanager.com https://www.google-analytics.com",
       // iframe: YouTubeのみ
-      "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+      "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com",
       // 通信先: 自サイト・GA
       "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net",
       // オブジェクト埋め込み禁止（Flash等）
