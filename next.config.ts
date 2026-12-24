@@ -33,7 +33,21 @@ const nextConfig: NextConfig = {
   },
   // 旧ドメイン → 新ドメイン 301リダイレクト（SEOパワー引き継ぎ）
   async redirects() {
+    // 経路別の短いURL。どこから来たかをGA4で見分ける
+    const tracked = [
+      ["ig", "instagram", "social"],
+      ["tt", "tiktok", "social"],
+      ["line", "line", "social"],
+      ["card", "meishi", "offline"],
+      ["doc", "sales_doc", "offline"],
+      ["mail", "mail_signature", "email"],
+    ].map(([path, source, medium]) => ({
+      source: `/${path}`,
+      destination: `/?utm_source=${source}&utm_medium=${medium}`,
+      permanent: false,
+    }));
     return [
+      ...tracked,
       // seasonsezon.com → seasonsezon.co.jp（www なし）
       {
         source: "/:path*",
@@ -66,7 +80,7 @@ const nextConfig: NextConfig = {
       // iframe: YouTubeのみ
       "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com",
       // 通信先: 自サイト・GA
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net",
+      "connect-src 'self' https://*.google-analytics.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net",
       // オブジェクト埋め込み禁止（Flash等）
       "object-src 'none'",
       // baseタグ制限

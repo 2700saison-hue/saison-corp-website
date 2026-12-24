@@ -1,7 +1,7 @@
 // Google Analytics 4 (GA4) コンポーネント + コンバージョントラッキングユーティリティ
-// デプロイ後に Vercel 環境変数 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX を設定してください
+// 測定IDは公開値。GA4アカウント「合同会社セゾン」の saison プロパティ
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GA_MEASUREMENT_ID = "G-XCDNSQWXZ2";
 
 // GA4イベントを送信するユーティリティ関数（グローバル）
 declare global {
