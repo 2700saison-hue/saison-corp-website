@@ -311,7 +311,7 @@ export default async function ColumnDetailPage({ params }: Props) {
                 <p className="text-white/80 font-bold text-sm mb-1">株式会社セゾン 編集部</p>
                 <p className="text-white/40 text-xs leading-relaxed">
                   SNS運用代行・AI導入支援・ホームページ制作を提供するデジタルマーケティング会社。
-                  累計149社の支援実績から得たノウハウを発信しています。
+                  累計100社以上の支援実績から得たノウハウを発信しています。
                 </p>
                 <Link
                   href="/about/company"
