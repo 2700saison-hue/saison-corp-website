@@ -53,8 +53,14 @@ const INITIAL_FORM: FormData = {
   message: "",
 };
 
-export default function ContactForm() {
-  const [form, setForm] = useState<FormData>(INITIAL_FORM);
+type Props = {
+  // どのページから来た問い合わせかを通知に残す
+  source?: string;
+  defaultServices?: string[];
+};
+
+export default function ContactForm({ source, defaultServices }: Props = {}) {
+  const [form, setForm] = useState<FormData>({ ...INITIAL_FORM, services: defaultServices ?? [] });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -104,7 +110,7 @@ export default function ContactForm() {
         email: form.email,
         phone: form.phone || undefined,
         position: form.position || undefined,
-        service: form.services.join(", ") || undefined,
+        service: [...form.services, ...(source ? [`${source}から`] : [])].join(", ") || undefined,
         challenge: form.challenge || undefined,
         budget: form.budget || undefined,
         contactPref: form.contactPref || undefined,

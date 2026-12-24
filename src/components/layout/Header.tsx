@@ -23,6 +23,7 @@ const navItems = [
     { label: "システム開発", href: "/service/system" },
     { label: "補助金・助成金支援", href: "/service/subsidy" },
     { label: "SNS・AI研修", href: "/service/training" },
+    { label: "介護施設の方へ", href: "/kaigo" },
   ]},
   { label: "導入事例", href: "/cases" },
   { label: "コラム", href: "/column" },

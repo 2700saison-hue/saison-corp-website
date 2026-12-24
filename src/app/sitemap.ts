@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { casesData } from "@/data/cases";
 import { columnsData } from "@/data/columns";
+import { kaigoGuides, KAIGO_UPDATED } from "@/data/kaigo";
 
 const BASE_URL = "https://seasonsezon.co.jp";
 
@@ -92,6 +93,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    // 介護施設向け
+    ...["/kaigo", ...kaigoGuides.map((g) => `/kaigo/${g.slug}`)].map((path) => ({
+      url: `${BASE_URL}${path}`,
+      lastModified: new Date(KAIGO_UPDATED),
+      changeFrequency: "monthly" as const,
+      priority: path === "/kaigo" ? 0.9 : 0.8,
+    })),
     // 導入事例
     {
       url: `${BASE_URL}/cases`,

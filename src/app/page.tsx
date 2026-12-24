@@ -121,13 +121,6 @@ const localBusinessSchema = {
     geoMidpoint: { "@type": "GeoCoordinates", latitude: 35.7772, longitude: 139.8031 },
     geoRadius: "50000",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: 4.9,
-    reviewCount: 87,
-    bestRating: 5,
-    worstRating: 1,
-  },
   founder: {
     "@type": "Person",
     name: "古田太陽",

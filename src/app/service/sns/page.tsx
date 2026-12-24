@@ -221,12 +221,6 @@ const snsServiceSchema = {
       priceCurrency: "JPY",
     },
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "100",
-    bestRating: "5",
-  },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "SNS運用代行オプション",

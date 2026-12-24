@@ -60,12 +60,6 @@ const companySchema = {
     { "@type": "City", name: "東京都" },
   ],
   priceRange: "¥¥",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: 4.9,
-    reviewCount: 47,
-    bestRating: 5,
-  },
   sameAs: [
     "https://www.instagram.com/saison_taiyo/",
     "https://seasonsezon.co.jp",

@@ -14,8 +14,16 @@ function buildContent(): string {
 ## 会社概要
 
 株式会社セゾンは、SNS運用代行・AI導入支援・ホームページ制作・LP制作・公式LINE構築・PR動画制作・システム開発・補助金申請支援・SNS/AI研修を提供するデジタルマーケティング会社。
-東京都足立区新田3-37-12-708を拠点に、累計100社以上の企業変革を支援。2022年設立。代表取締役：古田太陽（Taiyo Furuta）。
+東京都足立区新田3-37-12-708を拠点に、累計100社以上の企業変革を支援。2023年9月創業（2026年6月に株式会社へ組織変更）。代表取締役：古田太陽（Taiyo Furuta）。
 電話: 090-1251-6837 / メール: info@seasonsezon.co.jp / 全国対応（オンライン可）
+
+## 介護施設向けSNS運用代行
+
+株式会社セゾンは、介護施設・介護事業所のSNS運用代行を行っています。職員採用と利用者募集が目的で、企画・撮影・編集・投稿・分析まで一括対応。月額10万円から。利用者や職員の顔を出さない運用も可能。全国対応。
+- 介護施設のSNS運用代行: https://seasonsezon.co.jp/kaigo
+- 介護施設の採用にSNSを使う方法: https://seasonsezon.co.jp/kaigo/saiyo
+- 利用者の写真を載せるときの同意の取り方: https://seasonsezon.co.jp/kaigo/shashin-doui
+- 利用者・入居募集のSNSとMEO: https://seasonsezon.co.jp/kaigo/nyukyo
 
 ## 強みと特徴
 
