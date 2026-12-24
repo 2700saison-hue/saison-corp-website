@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { UserPlus, Wallet, PauseCircle, Clock, ShieldQuestion, Sprout, CalendarDays, CheckCheck, Video, Check } from "lucide-react";
+import { Clapperboard, Building2, Lightbulb, UserPlus, Wallet, PauseCircle, Clock, ShieldQuestion, Sprout, CalendarDays, CheckCheck, Video, Check } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import KaigoForm from "@/components/kaigo/KaigoForm";
 import { HeroIllustration } from "@/components/kaigo/Illustrations";
@@ -24,6 +24,24 @@ export const metadata: Metadata = {
     images: [{ url: "https://seasonsezon.co.jp/images/logos/ogp.png", width: 1200, height: 630 }],
   },
 };
+
+const strengths = [
+  { icon: Clapperboard, t: "ドラマ型の動画が作れます", d: "役者が演じる短いドラマにできます。職員さんや利用者さんが顔を出さなくても、仕事のやりがいや施設の空気が伝わります。" },
+  { icon: Building2, t: "介護施設の運用で成果を出しています", d: "株式会社マザアス様、株式会社ケアメディカル様など、介護の会社のSNSで、採用につながる結果が出ています。" },
+  { icon: Lightbulb, t: "介護で見られる内容を知っています", d: "介助のOKとNG、介護職の2択、現役スタッフへの質問など、現場向けの企画を持っています。ゼロから考えていただく必要はありません。" },
+];
+
+const results = [
+  { img: "/images/kaigo/account-mazasu.jpg", h: 1190, name: "株式会社マザアス様", lead: "始めて7か月で", big: "1万フォロワー", sub: "採用の応募が", big2: "毎月3〜5件" },
+  { img: "/images/kaigo/account-caremedical.jpg", h: 870, w: 640, name: "株式会社ケアメディカル様", lead: "1年間の運用で、SNSから", big: "介護士9名を採用", sub: "InstagramとTikTokの合計", big2: "1万3千フォロワー" },
+  { img: "/images/kaigo/account-eldero.jpg", h: 1040, name: "介護施設のエルデロ様", lead: "千葉・埼玉の介護施設", big: "現場の本音を発信", sub: "TikTokやYouTubeで", big2: "介助や介護の知識も" },
+];
+
+const dramas = [
+  ["/images/kaigo/drama-1.jpg", "介助のNG例を紹介する動画"],
+  ["/images/kaigo/drama-2.jpg", "介護の疑問に答える動画"],
+  ["/images/kaigo/drama-3.jpg", "家族向けに介護の知識を伝える動画"],
+];
 
 const problems = [
   { icon: UserPlus, t: "求人を出しても、応募が来ない" },
@@ -79,17 +97,67 @@ export default function KaigoPage() {
           <div className="text-center lg:text-left">
             <h1 className="font-black leading-snug">
               <span className="mb-5 inline-block rounded-full bg-[#E4F0E4] px-5 py-1 text-sm font-bold text-[#3F6B4E]">介護施設のSNS運用代行</span>
-              <span className="block text-[32px] sm:text-5xl">施設のあたたかさを、<br />まだ知らない人へ。</span>
+              <span className="block text-[32px] sm:text-5xl">介護に強い、<br />ドラマ型動画の<br />SNS運用会社です。</span>
             </h1>
             <p className="mt-6 text-[#6B5D50]">
-              インスタグラムやTikTokの動画づくりから投稿まで、私たちがまとめてお引き受けします。
-              職員の募集や、利用者さんの募集にお使いいただけます。
+              介護施設のSNSで、フォロワーを増やし、職員の採用につなげてきました。
+              企画も撮影も投稿も、私たちがまとめてお引き受けします。
             </p>
-            <p className="my-5 font-bold">パソコンやスマホが苦手でも、大丈夫です。</p>
+            <ul className="my-5 inline-block space-y-1 text-left font-bold">
+              {["顔を出さずに作れるドラマ型の動画", "介護施設の運用実績と知見", "研修には国の助成金も（条件あり）"].map((t) => (
+                <li key={t} className="flex gap-2"><Check className="mt-1.5 h-5 w-5 shrink-0 text-[#4F7F5E]" />{t}</li>
+              ))}
+            </ul>
             <div className="flex justify-center lg:justify-start"><ContactButtons /></div>
             <p className="mt-3 text-sm text-[#6B5D50]">ご相談は無料です</p>
           </div>
           <HeroIllustration className="mx-auto w-full max-w-xl" />
+        </div>
+      </section>
+
+      <section className="bg-[#FCEBDA] px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Heading>ほかの会社と、<br className="sm:hidden" />違うところ</Heading>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {strengths.map(({ icon: Icon, t, d }) => (
+              <div key={t} className="rounded-3xl bg-white p-7 text-center">
+                <span className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#FCEBDA] text-[#B8532B]"><Icon className="h-10 w-10" /></span>
+                <h3 className="mb-2 text-xl font-black">{t}</h3>
+                <p className="text-base text-[#6B5D50]">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Heading note="実際のアカウントの画面です。お顔はぼかしています。">お手伝いした介護施設</Heading>
+          <div className="grid gap-5 lg:grid-cols-3">
+            {results.map((r) => (
+              <div key={r.name} className="flex flex-col rounded-[2rem] bg-white p-6 text-center shadow-[0_4px_20px_rgba(120,90,60,0.10)]">
+                <div className="mb-5 flex h-[420px] items-start justify-center overflow-hidden rounded-2xl bg-[#FBF7F0]">
+                  <Image src={r.img} alt={`${r.name}のSNSアカウントの画面`} width={r.w ?? 647} height={r.h} sizes="(min-width: 1024px) 300px, 80vw" className="h-full w-auto object-contain" />
+                </div>
+                <p className="font-black">{r.name}</p>
+                <p className="mt-3 text-base">{r.lead}</p>
+                <p className="text-2xl font-black text-[#B8532B]">{r.big}</p>
+                <p className="mt-2 text-base">{r.sub}</p>
+                <p className="text-2xl font-black text-[#B8532B]">{r.big2}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-sm text-[#6B5D50]">数字は運用当時のものです。成果は施設の地域や条件によって異なります。</p>
+
+          <h3 className="mb-5 mt-14 text-center text-xl font-black">こんな動画を投稿しています</h3>
+          <ul className="grid grid-cols-3 gap-3 sm:gap-5">
+            {dramas.map(([src, t]) => (
+              <li key={src} className="text-center">
+                <Image src={src} alt={t} width={647} height={1150} sizes="(min-width: 1024px) 300px, 33vw" className="rounded-2xl shadow-[0_4px_20px_rgba(120,90,60,0.15)]" />
+                <p className="mt-2 text-xs font-bold leading-relaxed sm:text-sm">{t}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -126,6 +194,11 @@ export default function KaigoPage() {
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2">
           <figure>
             <Image src="/images/kaigo/satsuei.jpg" alt="照明とカメラを使ったセゾンの撮影の様子" width={1400} height={1050} sizes="(min-width: 1024px) 500px, 100vw" className="rounded-[2rem] shadow-[0_8px_30px_rgba(120,90,60,0.18)]" />
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              {[["studio-1", "台本を確認しながらの撮影"], ["studio-2", "カメラと照明を使った撮影"], ["studio-0", "ベッドを置いた撮影の場面づくり"]].map(([f, alt]) => (
+                <Image key={f} src={`/images/kaigo/${f}.jpg`} alt={alt} width={1400} height={1050} sizes="(min-width: 1024px) 160px, 33vw" className="rounded-2xl" />
+              ))}
+            </div>
             <figcaption className="mt-3 text-center text-sm text-[#6B5D50]">当社の撮影の様子</figcaption>
           </figure>
           <div>
@@ -140,29 +213,18 @@ export default function KaigoPage() {
         </div>
       </section>
 
-      <section className="bg-[#FCEBDA] px-5 py-16">
-        <div className="mx-auto max-w-4xl">
-          <Heading>お手伝いした施設の例</Heading>
-          <div className="grid items-center gap-8 rounded-[2rem] bg-white p-7 sm:grid-cols-[200px_1fr] sm:p-10">
-            <Image src="/images/account/mazasu2.png" alt="マザアス様の動画一覧の画面" width={1080} height={1920} sizes="200px" className="mx-auto w-44" />
-            <div className="text-center sm:text-left">
-              <p className="text-sm text-[#6B5D50]">株式会社マザアス様（介護・サービス）</p>
-              <p className="mt-4">始めて7か月で</p>
-              <p className="text-3xl font-black text-[#B8532B] sm:text-4xl">1万フォロワー</p>
-              <p className="mt-3">採用の応募が</p>
-              <p className="text-3xl font-black text-[#B8532B] sm:text-4xl">毎月3〜5件</p>
-              <p className="mt-5 text-sm text-[#6B5D50]">成果は施設の地域や条件によって異なります。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="px-5 py-16">
         <div className="mx-auto max-w-3xl text-center">
           <Heading>費用のこと</Heading>
           <p className="font-bold">動画づくりから投稿まで、まとめて</p>
           <p className="my-2 text-4xl font-black sm:text-5xl">月額<span className="text-[#B8532B]">10万円</span>から</p>
           <p className="text-[#6B5D50]">出す本数などで変わります。始める前に、お見積もりをお見せします。</p>
+          <div className="mt-10 rounded-[2rem] bg-[#EAF3E8] p-7 text-left sm:p-9">
+            <h3 className="mb-3 text-center text-xl font-black">研修には、国の助成金が使える場合があります</h3>
+            <p>職員の方向けのSNS・AI研修は、<b>人材開発支援助成金</b>の対象になる場合があります。中小企業の場合、<b className="text-[#B8532B]">研修の費用の最大75%</b>が助成されます。</p>
+            <p className="mt-3 text-sm text-[#6B5D50]">条件と審査があり、研修を始める前の届け出が必要です。制度には期限があります。上の月々の運用代行の費用は対象外です。</p>
+            <p className="mt-3 text-center"><Link href="/service/subsidy" className="font-bold text-[#B8532B] underline">助成金について詳しく見る</Link></p>
+          </div>
         </div>
       </section>
 
