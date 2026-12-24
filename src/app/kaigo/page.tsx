@@ -139,6 +139,20 @@ export default function KaigoPage() {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-4xl">
           <Heading note="求人票では伝わらない現場を、役者が演じる短いドラマにします。">ドラマ型の動画を<br className="sm:hidden" />作っています</Heading>
+          <h3 className="mb-4 text-center text-xl font-black">介護が題材の作品<br />「寄り添う仕事が『人生』を支える」</h3>
+          <ul className="mx-auto mb-4 grid max-w-md grid-cols-2 gap-4">
+            {[["1", "https://www.tiktok.com/@hataraku_drama/video/7605915946813017352"], ["2", "https://www.tiktok.com/@hataraku_drama/video/7610724072900545813"]].map(([n, href]) => (
+              <li key={n} className="text-center">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="block">
+                  <Image src={`/images/kaigo/hatadora-kaigo-${n}.jpg`} alt={`訪問介護が題材のショートドラマ 第${n}話の場面`} width={214} height={260} sizes="220px" className="w-full rounded-2xl shadow-[0_4px_20px_rgba(120,90,60,0.15)]" />
+                  <span className="mt-2 block text-sm font-bold text-[#B8532B] underline">第{n}話を見る</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mb-12 text-center text-sm text-[#6B5D50]">訪問介護のヘルパーと、ある親子のお話です。</p>
+
+          <h3 className="mb-4 text-center text-lg font-black">ほかの仕事の作品</h3>
           <ul className="grid grid-cols-3 gap-3 sm:gap-5">
             {hatadora.map(([src, t]) => (
               <li key={src} className="text-center">
