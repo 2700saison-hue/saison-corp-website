@@ -34,7 +34,7 @@ const strengths = [
 const results = [
   { img: "/images/kaigo/account-mazasu.jpg", h: 1190, name: "株式会社マザアス様", lead: "始めて7か月で", big: "1万フォロワー", sub: "採用の応募が", big2: "毎月3〜5件", links: [["Instagram", "https://www.instagram.com/motherth.kk_recruit/"], ["TikTok", "https://www.tiktok.com/@heart_work_motherth"]] },
   { img: "/images/kaigo/account-caremedical.jpg", h: 870, w: 640, name: "株式会社ケアメディカル様", lead: "1年間の運用で、SNSから", big: "介護士9名を採用", sub: "InstagramとTikTokの合計", big2: "1万フォロワー超", links: [["Instagram", "https://www.instagram.com/caremedical2013/"], ["TikTok", "https://www.tiktok.com/@caremedical2013"]] },
-  { img: "/images/kaigo/account-eldero.jpg", h: 518, w: 660, name: "介護施設のエルデロ様", lead: "千葉・埼玉の介護施設", big: "現場の本音を発信", sub: "Instagramのフォロワー", big2: "4,600人以上", links: [["Instagram", "https://www.instagram.com/eldero_care_recruit/"], ["TikTok", "https://www.tiktok.com/@kaze_kaigo1210"]] },
+  { img: "/images/kaigo/account-eldero-ig.jpg", h: 518, w: 660, name: "介護施設のエルデロ様", lead: "千葉・埼玉の介護施設", big: "現場の本音を発信", sub: "Instagramのフォロワー", big2: "4,600人以上", links: [["Instagram", "https://www.instagram.com/eldero_care_recruit/"], ["TikTok", "https://www.tiktok.com/@kaze_kaigo1210"]] },
 ];
 
 const dramas = [
