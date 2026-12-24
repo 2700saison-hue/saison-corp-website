@@ -32,15 +32,21 @@ const strengths = [
 ];
 
 const results = [
-  { img: "/images/kaigo/account-mazasu.jpg", h: 1190, name: "株式会社マザアス様", lead: "始めて7か月で", big: "1万フォロワー", sub: "採用の応募が", big2: "毎月3〜5件" },
-  { img: "/images/kaigo/account-caremedical.jpg", h: 870, w: 640, name: "株式会社ケアメディカル様", lead: "1年間の運用で、SNSから", big: "介護士9名を採用", sub: "InstagramとTikTokの合計", big2: "1万3千フォロワー" },
-  { img: "/images/kaigo/account-eldero.jpg", h: 1040, name: "介護施設のエルデロ様", lead: "千葉・埼玉の介護施設", big: "現場の本音を発信", sub: "TikTokやYouTubeで", big2: "介助や介護の知識も" },
+  { img: "/images/kaigo/account-mazasu.jpg", h: 1190, name: "株式会社マザアス様", lead: "始めて7か月で", big: "1万フォロワー", sub: "採用の応募が", big2: "毎月3〜5件", links: [["Instagram", "https://www.instagram.com/motherth.kk_recruit/"], ["TikTok", "https://www.tiktok.com/@heart_work_motherth"]] },
+  { img: "/images/kaigo/account-caremedical.jpg", h: 870, w: 640, name: "株式会社ケアメディカル様", lead: "1年間の運用で、SNSから", big: "介護士9名を採用", sub: "InstagramとTikTokの合計", big2: "1万フォロワー超", links: [["Instagram", "https://www.instagram.com/caremedical2013/"], ["TikTok", "https://www.tiktok.com/@caremedical2013"]] },
+  { img: "/images/kaigo/account-eldero.jpg", h: 518, w: 660, name: "介護施設のエルデロ様", lead: "千葉・埼玉の介護施設", big: "現場の本音を発信", sub: "Instagramのフォロワー", big2: "4,600人以上", links: [["Instagram", "https://www.instagram.com/eldero_care_recruit/"], ["TikTok", "https://www.tiktok.com/@kaze_kaigo1210"]] },
 ];
 
 const dramas = [
   ["/images/kaigo/drama-1.jpg", "介助のNG例を紹介する動画"],
   ["/images/kaigo/drama-2.jpg", "介護の疑問に答える動画"],
   ["/images/kaigo/drama-3.jpg", "家族向けに介護の知識を伝える動画"],
+];
+
+const hatadora = [
+  ["/images/kaigo/hatadora-1.jpg", "男尊女卑を覆す"],
+  ["/images/kaigo/hatadora-2.jpg", "母の小言と、私の成功"],
+  ["/images/kaigo/hatadora-3.jpg", "サイレントアプローチ"],
 ];
 
 const problems = [
@@ -131,23 +137,51 @@ export default function KaigoPage() {
       </section>
 
       <section className="px-5 py-16">
+        <div className="mx-auto max-w-4xl">
+          <Heading note="求人票では伝わらない現場を、役者が演じる短いドラマにします。">ドラマ型の動画を<br className="sm:hidden" />作っています</Heading>
+          <ul className="grid grid-cols-3 gap-3 sm:gap-5">
+            {hatadora.map(([src, t]) => (
+              <li key={src} className="text-center">
+                <Image src={src} alt={`ショートドラマ「${t}」の場面`} width={294} height={373} sizes="(min-width: 1024px) 290px, 33vw" className="w-full rounded-2xl shadow-[0_4px_20px_rgba(120,90,60,0.15)]" />
+                <p className="mt-2 text-xs font-bold leading-relaxed sm:text-sm">{t}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center font-bold">ショートドラマ「はたらくってドラマだ！」</p>
+          <div className="mt-3 flex justify-center gap-3">
+            {[["Instagram", "https://www.instagram.com/hataraku_drama/"], ["TikTok", "https://www.tiktok.com/@hataraku_drama"]].map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#B8532B] px-5 py-3 text-sm font-bold text-white">{label}で見る</a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <Heading note="実際のアカウントの画面です。お顔はぼかしています。">お手伝いした介護施設</Heading>
+          <Heading note="実際のアカウントの画面です。">お手伝いした介護施設</Heading>
+          <p className="mx-auto mb-8 max-w-2xl rounded-2xl bg-white px-5 py-4 text-center text-sm text-[#6B5D50]">
+            このホームページでは、お客様の職員の方や利用者さんのお顔が映るものは、掲載を控えさせていただいています（画面のお顔はぼかしています）。実際の投稿は、各アカウントのリンクからご覧ください。
+          </p>
           <div className="grid gap-5 lg:grid-cols-3">
             {results.map((r) => (
               <div key={r.name} className="flex flex-col rounded-[2rem] bg-white p-6 text-center shadow-[0_4px_20px_rgba(120,90,60,0.10)]">
-                <div className="mb-5 flex h-[420px] items-start justify-center overflow-hidden rounded-2xl bg-[#FBF7F0]">
-                  <Image src={r.img} alt={`${r.name}のSNSアカウントの画面`} width={r.w ?? 647} height={r.h} sizes="(min-width: 1024px) 300px, 80vw" className="h-full w-auto object-contain" />
+                <div className="mb-5 flex h-[420px] items-center justify-center overflow-hidden rounded-2xl bg-[#FBF7F0]">
+                  <Image src={r.img} alt={`${r.name}のSNSアカウントの画面`} width={r.w ?? 647} height={r.h} sizes="(min-width: 1024px) 300px, 80vw" className="h-auto max-h-full w-auto max-w-full" />
                 </div>
                 <p className="font-black">{r.name}</p>
                 <p className="mt-3 text-base">{r.lead}</p>
                 <p className="text-2xl font-black text-[#B8532B]">{r.big}</p>
                 <p className="mt-2 text-base">{r.sub}</p>
                 <p className="text-2xl font-black text-[#B8532B]">{r.big2}</p>
+                <div className="mt-auto flex justify-center gap-3 pt-5">
+                  {r.links.map(([label, href]) => (
+                    <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${r.name}の${label}を開く`} className="rounded-full border-2 border-[#B8532B] px-4 py-2 text-sm font-bold text-[#B8532B]">{label}を見る</a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-center text-sm text-[#6B5D50]">数字は運用当時のものです。成果は施設の地域や条件によって異なります。</p>
+          <p className="mt-5 text-center text-sm text-[#6B5D50]">数字は運用当時、または2026年12月時点のものです。成果は施設の地域や条件によって異なります。</p>
 
           <h3 className="mb-5 mt-14 text-center text-xl font-black">こんな動画を投稿しています</h3>
           <ul className="grid grid-cols-3 gap-3 sm:gap-5">
