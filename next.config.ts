@@ -34,10 +34,10 @@ const nextConfig: NextConfig = {
   },
   // 旧ドメイン → 新ドメイン 301リダイレクト（SEOパワー引き継ぎ）
   async redirects() {
-    // 非公開にした記事は介護施設向けページへ送る
+    // 非公開にした記事は、介護の記事は介護施設向けページへ、ほかは記事一覧へ送る
     const retired = retiredColumns.map((slug) => ({
       source: `/column/${slug}`,
-      destination: "/kaigo",
+      destination: /kaigo|care/.test(slug) && !slug.includes("kensetsu") ? "/kaigo" : "/column",
       permanent: false,
     }));
     // 経路別の短いURL。どこから来たかをGA4で見分ける
