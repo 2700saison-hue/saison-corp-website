@@ -39,8 +39,8 @@ export default async function KaigoGuidePage({ params }: Props) {
           "@type": "Article",
           headline: g.title,
           description: g.description,
-          dateModified: KAIGO_UPDATED,
-          datePublished: KAIGO_UPDATED,
+          dateModified: g.date ?? KAIGO_UPDATED,
+          datePublished: g.date ?? KAIGO_UPDATED,
           mainEntityOfPage: url,
           author: { "@type": "Organization", name: "株式会社セゾン", url: "https://seasonsezon.co.jp" },
           publisher: { "@type": "Organization", name: "株式会社セゾン" },
@@ -56,7 +56,7 @@ export default async function KaigoGuidePage({ params }: Props) {
         <h1 className="text-2xl sm:text-4xl font-black leading-snug mb-4">
           {g.title}
         </h1>
-        <p className="text-[#8A7B6C] text-xs mb-8">更新日 {KAIGO_UPDATED}／株式会社セゾン</p>
+        <p className="text-[#8A7B6C] text-xs mb-8">更新日 {g.date ?? KAIGO_UPDATED}／株式会社セゾン</p>
         <p className="rounded-3xl bg-[#FCEBDA] p-6 mb-12 font-bold">{g.lead}</p>
         {g.sections.map((s) => (
           <section key={s.h2} className="mb-12">

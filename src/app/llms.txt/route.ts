@@ -23,6 +23,8 @@ function buildContent(): string {
 - 介護施設のSNS運用代行: https://seasonsezon.co.jp/kaigo
 - 介護施設の採用にSNSを使う方法: https://seasonsezon.co.jp/kaigo/saiyo
 - 利用者の写真を載せるときの同意の取り方: https://seasonsezon.co.jp/kaigo/shashin-doui
+- 介護施設のSNSの投稿企画: https://seasonsezon.co.jp/kaigo/toukou-neta
+- 介護施設のドラマ型動画: https://seasonsezon.co.jp/kaigo/drama
 - 利用者・入居募集のSNSとMEO: https://seasonsezon.co.jp/kaigo/nyukyo
 
 ## 建設業向けSNS運用代行
