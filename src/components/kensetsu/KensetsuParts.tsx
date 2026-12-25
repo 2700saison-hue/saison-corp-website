@@ -56,7 +56,7 @@ export function KensetsuFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
 
 export function GuideLinks({ current }: { current?: string }) {
   return (
-    <ul className={`grid gap-4 ${current ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    <ul className="grid gap-4 md:grid-cols-2">
       {kensetsuGuides.filter((g) => g.slug !== current).map((g) => (
         <li key={g.slug}>
           <Link href={`/kensetsu/${g.slug}`} className="flex h-full flex-col border-2 border-[#15181B] bg-white p-6 hover:bg-[#FFF6D1]">
