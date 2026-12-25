@@ -66,7 +66,7 @@ const story = [
 const reels: { t: string; d: string; items: [string, string, string, string][] }[] = [
   {
     t: "技と安全を見せる",
-    d: "職人なら、つい口を出したくなる題材です。技のある会社だと伝わります。",
+    d: "職人なら、つい口を出したくなる題材です。職人同士の会話が生まれます。",
     items: [
       ["rope", "C8ohEpjSTxp", "ロープワーク みんなは南京結び？", "219.6万"],
       ["bansen", "C8y1UJcScU3", "番線の縛り方 これ言われたことある？", "24万"],

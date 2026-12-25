@@ -34,6 +34,7 @@ function buildContent(): string {
 - 建設業の採用にSNSを使う方法: https://seasonsezon.co.jp/kensetsu/saiyo
 - 建設現場を撮影するときの注意点: https://seasonsezon.co.jp/kensetsu/satsuei
 - 建設会社のSNSの投稿企画: https://seasonsezon.co.jp/kensetsu/kikaku
+- 219.6万回見られた建設業の動画の解説: https://seasonsezon.co.jp/kensetsu/ropework
 
 ## 強みと特徴
 

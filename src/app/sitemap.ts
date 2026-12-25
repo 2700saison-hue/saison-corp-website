@@ -104,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 建設業向け
     ...["/kensetsu", ...kensetsuGuides.map((g) => `/kensetsu/${g.slug}`)].map((path) => ({
       url: `${BASE_URL}${path}`,
-      lastModified: new Date(KENSETSU_UPDATED),
+      lastModified: new Date(kensetsuGuides.find((g) => path.endsWith(`/${g.slug}`))?.updated ?? KENSETSU_UPDATED),
       changeFrequency: "monthly" as const,
       priority: path === "/kensetsu" ? 0.9 : 0.8,
     })),
