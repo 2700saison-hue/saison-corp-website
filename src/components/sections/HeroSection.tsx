@@ -98,6 +98,21 @@ export default function HeroSection() {
                 </Link>
               </div>
 
+              {/* 業種別の入口 */}
+              <div className="mb-10" style={rise(880)}>
+                <p className="text-white/60 text-sm mb-3">業種に合わせたご案内</p>
+                <div className="grid grid-cols-2 gap-3">
+                  <Link href="/kaigo" className="rounded-2xl bg-[#EAF3E8] p-4 text-[#2F4F39] transition-transform hover:scale-105">
+                    <span className="block font-bold text-sm sm:text-base">介護施設の方へ →</span>
+                    <span className="block text-xs mt-1">職員採用・入居募集のSNS</span>
+                  </Link>
+                  <Link href="/kensetsu" className="rounded-2xl bg-[#F2C200] p-4 text-[#15181B] transition-transform hover:scale-105">
+                    <span className="block font-bold text-sm sm:text-base">建設業の方へ →</span>
+                    <span className="block text-xs mt-1">職人・現場の採用のSNS</span>
+                  </Link>
+                </div>
+              </div>
+
               {/* Trust indicators */}
               <div
                 className="flex flex-wrap gap-5 text-white/30 text-xs"

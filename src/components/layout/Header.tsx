@@ -33,6 +33,11 @@ const navItems = [
   { label: "FAQ", href: "/faq" },
 ];
 
+const industryLinks = [
+  { label: "介護施設の方へ", href: "/kaigo", color: "bg-[#4F7F5E] text-white" },
+  { label: "建設業の方へ", href: "/kensetsu", color: "bg-[#F2C200] text-[#15181B]" },
+];
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -53,6 +58,9 @@ export default function Header() {
   }, [pathname]);
 
   return (
+    <>
+    {/* 業種別の帯の分だけ本文を下げる */}
+    <div aria-hidden className={`h-[45px] ${light ? "bg-[#FBF7F0]" : ""}`} />
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         light
@@ -138,6 +146,25 @@ export default function Header() {
         </div>
       </div>
 
+      {/* 業種別の入口（どのページからも1回で飛べるようにする） */}
+      {!mobileOpen && (
+        <div className={`border-t ${light ? "border-[#EADFCE]" : "border-white/10 bg-[#080808]/90"}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center lg:justify-end gap-2 sm:gap-3">
+            <span className={`hidden sm:inline text-xs ${light ? "text-[#8A7B6C]" : "text-white/60"}`}>業種の方はこちら</span>
+            {industryLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap transition-opacity hover:opacity-80 ${l.color}`}
+              >
+                {l.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-[#0f0f0f] border-t border-white/5 max-h-[80vh] overflow-y-auto">
@@ -177,5 +204,6 @@ export default function Header() {
         </div>
       )}
     </header>
+    </>
   );
 }
