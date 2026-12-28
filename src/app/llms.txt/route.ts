@@ -36,6 +36,7 @@ function buildContent(): string {
 - 建設会社のSNSの投稿企画: https://seasonsezon.co.jp/kensetsu/kikaku
 - 219.6万回見られた建設業の動画の解説: https://seasonsezon.co.jp/kensetsu/ropework
 - 38.5万回見られた「昭和と令和の違い」動画の解説: https://seasonsezon.co.jp/kensetsu/showa-reiwa
+- 21.4万回見られた「給料相談」動画の解説: https://seasonsezon.co.jp/kensetsu/kyuryo
 
 ## 強みと特徴
 
