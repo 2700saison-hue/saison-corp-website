@@ -37,6 +37,7 @@ function buildContent(): string {
 - 219.6万回見られた建設業の動画の解説: https://seasonsezon.co.jp/kensetsu/ropework
 - 38.5万回見られた「昭和と令和の違い」動画の解説: https://seasonsezon.co.jp/kensetsu/showa-reiwa
 - 21.4万回見られた「給料相談」動画の解説: https://seasonsezon.co.jp/kensetsu/kyuryo
+- 建設業のSNS運用代行の料金と見積もりの見方: https://seasonsezon.co.jp/kensetsu/ryokin
 
 ## 強みと特徴
 

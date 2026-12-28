@@ -362,6 +362,7 @@ export default function KensetsuPage() {
             </table>
             <p className="mt-6 text-sm text-[#4A5157]">金額は、始める前に見積書でお出しします。ご納得いただいてから始めます。</p>
           </div>
+          <p className="mx-auto mt-6 max-w-3xl text-base"><Link href="/kensetsu/ryokin" className="font-bold underline">月10万円の中身と、見積もりの見方を読む</Link></p>
           <p className="mx-auto mt-6 max-w-3xl text-base">
             社員の方向けのSNS・AI研修には、国の助成金が使える場合があります（条件と審査があり、月々の運用代行の費用は対象外です）。
             <Link href="/service/subsidy" className="font-bold underline">助成金について</Link>
