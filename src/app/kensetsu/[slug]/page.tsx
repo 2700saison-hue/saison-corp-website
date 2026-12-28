@@ -61,7 +61,7 @@ export default async function KensetsuGuidePage({ params }: Props) {
         <h1 className="text-[28px] font-black leading-snug sm:text-4xl">{g.title}</h1>
         <p className="mb-8 mt-3 text-sm text-[#4A5157]">更新日 {updated}／株式会社セゾン</p>
         <p className="mb-12 border-l-[10px] border-[#FFC800] bg-white p-6 text-lg font-bold">{g.lead}</p>
-        {g.intro?.map((p) => <p key={p} className="mb-4 leading-loose">{p}</p>)}
+        {g.intro && <div className={g.reel ? "" : "mb-12"}>{g.intro.map((p) => <p key={p} className="mb-4 leading-loose">{p}</p>)}</div>}
         {g.reel && (
           <a href={`https://www.instagram.com/reel/${g.reel.id}/`} target="_blank" rel="noopener noreferrer" className="mx-auto mb-12 mt-8 block max-w-[260px] border-2 border-[#15181B] bg-white">
             <Image src={`/images/kensetsu/${g.reel.image}.jpg`} alt={`動画「${g.reel.title}」の表紙`} width={396} height={703} className="h-auto w-full" />
