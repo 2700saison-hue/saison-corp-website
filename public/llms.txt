@@ -4,7 +4,7 @@
 
 ## 会社概要
 
-株式会社セゾンは、SNS運用代行・SoloptiLink AI・ホームページ制作・LP制作・公式LINE構築・PR動画制作・補助金申請支援など、幅広いデジタルマーケティングサービスを提供する会社です。
+株式会社セゾンは、SNS運用代行・SoloptiLink AI・ホームページ制作・LP制作・公式LINE構築・PR動画制作・補助金のご案内など、幅広いデジタルマーケティングサービスを提供する会社です。
 
 - **代表取締役**: 古田太陽（Taiyo Furuta）
 - **設立**: 2023年9月1日
@@ -47,7 +47,7 @@
 
 ### 1. SNS運用代行（ドラマ型・役者あり）
 - **URL**: https://seasonsezon.co.jp/service/sns
-- **特徴**: プロ舞台役者出演のドラマ型ショート動画。市場相場月額100万円の品質を月額10万円〜で提供
+- **特徴**: プロ舞台役者出演のドラマ型ショート動画。月10万円から。1日の撮影で複数の動画をまとめて撮り、費用を抑えています
 - **対応プラットフォーム**: Instagram, TikTok, YouTube ショート
 - **主な用途**: 採用動画、集客、ブランディング
 - **対応業種**: 介護・建設・飲食・医療・不動産・IT・製造・教育・小売・ウェディングなど
@@ -66,7 +66,7 @@
 - **URL**: https://seasonsezon.co.jp/service/hp
 - **特徴**: AI活用で最短1日納品・業界最安値水準。SEO対策・デザイン・コンテンツ制作を一気通貫で対応
 - **対応範囲**: コーポレートサイト、採用サイト、SEO対策サイト、ECサイト
-- **補助金対応**: IT導入補助金・小規模事業者持続化補助金の活用で実質負担ゼロも可能
+- **補助金対応**: 小規模事業者持続化補助金の対象になる場合があります。会社の規模などの条件と審査があり、自己負担は必ず発生します
 
 ### 4. LP制作（ランディングページ）
 - **URL**: https://seasonsezon.co.jp/service/lp
@@ -82,19 +82,19 @@
 - **対応形式**: ブランディング動画、採用動画、商品PR動画、会社紹介動画、VFX・CG合成、縦型ショート動画（TikTok・Instagram Reels・YouTube Shorts）
 - **実績クライアント**: 三菱地所レジデンス、LSIメディエンス、ファミリーマートなど大手企業の実績あり
 - **制作期間**: 1〜2ヶ月（1〜3分のPR動画）。VFX・CG含む場合は別途
-- **費用**: 内容・尺・撮影規模により異なる。IT導入補助金活用でコスト削減可能
+- **費用**: 内容・尺・撮影規模により異なる
 
 ### 7. システム開発
 - **URL**: https://seasonsezon.co.jp/service/system
 - **特徴**: 業務効率化のためのカスタムシステム開発。AI連携対応
 - **対応システム**: 業務管理システム、CRM（顧客管理）、ECサイト、予約管理、在庫管理、勤怠管理、自社ツール
 - **強み**: SoloptiLink AIとの連携でスピード開発・低コスト実現
-- **補助金**: IT導入補助金（最大450万円）活用でコスト削減可能
+- **補助金**: 国の「デジタル化・AI導入補助金」（旧IT導入補助金）は、事務局に登録されたITツールが対象です。当社のサービスが対象になるかは個別の確認が必要ですので、ご契約の前にご相談ください
 - **開発期間**: 1〜2ヶ月（シンプルなツール）〜3〜6ヶ月（基幹システム）
 
 ### 8. 補助金・助成金支援
 - **URL**: https://seasonsezon.co.jp/service/subsidy
-- **特徴**: IT導入補助金・事業再構築補助金・小規模事業者持続化補助金など活用できる補助金の申請支援
+- **特徴**: 使えそうな制度のご案内と、当社サービスの見積書など必要な資料の用意をします。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します
 
 ### 9. SNS・AI研修
 - **URL**: https://seasonsezon.co.jp/service/training
@@ -116,7 +116,7 @@
 
 ### SNS運用代行について
 **Q: SNS運用代行の費用はいくらですか？**
-A: 月額10万円〜からご提供しています。市場相場100万円相当の品質をAI活用で実現しています。
+A: 月10万円から。1日の撮影で複数の動画をまとめて撮り、費用を抑えています。
 
 **Q: どのくらいの期間で効果が出ますか？**
 A: 早い場合は1〜2ヶ月でフォロワー増加を実感できます。採用・集客への具体的な成果は3〜6ヶ月が目安です。
@@ -136,7 +136,7 @@ A: Salesforce・kintone・HubSpotなどのSaaSツールとのAPI連携に対応�
 
 ### ホームページ制作について
 **Q: ホームページ制作の費用はいくらですか？**
-A: 業界最安値水準でご提供。IT導入補助金活用で実質負担ゼロも可能です。
+A: 業界最安値水準でご提供。小規模事業者持続化補助金の対象になる場合があります。会社の規模などの条件と審査があり、自己負担は必ず発生します。
 
 **Q: 最短1日で本当にできますか？**
 A: はい、AIテンプレートベースで最短1日納品が可能です。フルカスタムは1〜2週間程度です。
@@ -165,7 +165,6 @@ A: はい、AIテンプレートベースで最短1日納品が可能です。�
 - AI業務自動化で中小企業が変わる｜導入事例5選: https://seasonsezon.co.jp/column/ai-gyoumu-jidouka-chusho-jirei-2025
 - Instagram採用 vs 人材エージェント｜採用コスト比較: https://seasonsezon.co.jp/column/instagram-saiyo-cost-vs-recruit-agent-2025
 - 足立区・東京北部のSNS運用代行なら株式会社セゾン: https://seasonsezon.co.jp/column/sns-unyo-daikou-adachi-ku-tokyo-seo
-- IT導入補助金でSNS運用代行費用を補助する方法: https://seasonsezon.co.jp/column/it-hojo-kin-sns
 - ドラマ型SNS動画が採用に効果的な理由: https://seasonsezon.co.jp/column/drama-sns-video-effect
 - 建設会社のSNS採用成功事例: https://seasonsezon.co.jp/column/kensetsu-sns-saiyo-jirei
 - ドラマ型採用動画の費用・相場【2025年版】: https://seasonsezon.co.jp/column/drama-saiyo-video-cost-2025
@@ -174,9 +173,7 @@ A: はい、AIテンプレートベースで最短1日納品が可能です。�
 - SNS運用 内製vs外注を徹底比較【中小企業向け】: https://seasonsezon.co.jp/column/sns-unyo-naisei-gaichu-hikaku-2025
 - LP制作の費用・相場【2025年版】AI活用で低コスト化: https://seasonsezon.co.jp/column/lp-seisaku-hiyou-souba-2025
 - 中小企業のマーケティング課題TOP10と解決策: https://seasonsezon.co.jp/column/chusho-kigyo-marketing-kadai-2025
-- IT導入補助金でSNS運用代行・AIシステムを導入する方法: https://seasonsezon.co.jp/column/it-donyu-hojokin-sns-2025
 - AIチャットボット導入で中小企業の業務を自動化する方法: https://seasonsezon.co.jp/column/ai-chatbot-chusho-kigyo-2025
-- 事業再構築補助金でDX・SNS・AIを導入する方法: https://seasonsezon.co.jp/column/jigyou-saikouchiku-hojokin-dx-2025
 - Instagram DM営業で新規顧客を獲得する方法: https://seasonsezon.co.jp/column/instagram-dm-eigyo-chusho-2025
 - Google MEO対策で地域集客を増やす方法: https://seasonsezon.co.jp/column/google-meo-taisaku-chusho-2025
 - YouTubeショートで企業がマーケティングする方法: https://seasonsezon.co.jp/column/youtube-shorts-business-marketing-2025
@@ -193,7 +190,7 @@ A: はい、AIテンプレートベースで最短1日納品が可能です。�
 - EC・通販ビジネスのSNSマーケティング戦略: https://seasonsezon.co.jp/column/ec-sns-marketing-strategy-2025
 - 動画マーケティングで企業が売上を上げる方法: https://seasonsezon.co.jp/column/video-marketing-kigyou-guide-2025
 - 介護事業者のDX・SNS活用ガイド: https://seasonsezon.co.jp/column/kaigogyo-dx-sns-guide-2025
-- IT導入補助金2026年版完全ガイド: https://seasonsezon.co.jp/column/it-hojyokin-dx-kakusin-2026
+- デジタル化・AI導入補助金（旧IT導入補助金）2026年版: https://seasonsezon.co.jp/column/it-hojyokin-dx-kakusin-2026
 - AIチャットボットで営業を自動化する方法: https://seasonsezon.co.jp/column/ai-chatbot-eigyo-jidouka-2025
 - SNS運用レポートの作り方・KPI報告テンプレート: https://seasonsezon.co.jp/column/sns-unyo-kpi-report-template-2025
 - 採用ブランディングとSNSの融合戦略: https://seasonsezon.co.jp/column/saiyo-branding-sns-2025
@@ -208,7 +205,7 @@ A: はい、AIテンプレートベースで最短1日納品が可能です。�
 - DX投資のROIを最大化する方法: https://seasonsezon.co.jp/column/dx-investment-roi-guide-2025
 - SNS広告の基礎知識と始め方（Instagram・TikTok比較）: https://seasonsezon.co.jp/column/sns-advertising-guide-2025
 - インフルエンサーマーケティング完全ガイド: https://seasonsezon.co.jp/column/influencer-marketing-guide-2025
-- 小規模事業者持続化補助金2025申請方法: https://seasonsezon.co.jp/column/subsidy-jizokukahojokin-2025
+- 小規模事業者持続化補助金の申請の流れ: https://seasonsezon.co.jp/column/subsidy-jizokukahojokin-2025
 - メールマーケティングvsLINE公式アカウント比較: https://seasonsezon.co.jp/column/email-marketing-vs-line-2025
 - 株式会社セゾンのSNS×AI×DX支援事例: https://seasonsezon.co.jp/column/saison-case-study-sns-dx-2025
 - 2026年EC×SNS戦略（TikTok Shop・ライブコマース）: https://seasonsezon.co.jp/column/ecommerce-sns-strategy-2026
@@ -234,7 +231,7 @@ A: はい、AIテンプレートベースで最短1日納品が可能です。�
 - AI画像生成をビジネスに活用する方法｜Midjourney・DALL-E・Stable Diffusionの使い分け: https://seasonsezon.co.jp/column/ai-image-generation-business-2026
 - マーケティング業務の外注化ガイド｜何をどこまで任せるべきかを徹底解説: https://seasonsezon.co.jp/column/outsourcing-marketing-guide-2026
 - SNS運用担当者の採用・育成ガイド｜社内内製化を成功させるためのロードマップ: https://seasonsezon.co.jp/column/freelance-sns-manager-guide-2026
-- 2026年版 中小企業が使える補助金・助成金完全ガイド｜申請のコツと注意点: https://seasonsezon.co.jp/column/subsidy-application-guide-2026
+- 補助金と助成金の違いと主な制度（2026年12月時点）: https://seasonsezon.co.jp/column/subsidy-application-guide-2026
 - InstagramのDM営業を成功させる方法｜見込み顧客へのアプローチ文と注意点: https://seasonsezon.co.jp/column/instagram-dm-sales-strategy-2026
 - SaaSビジネスのマーケティング戦略｜無料トライアル・LTV・チャーン率改善の方法: https://seasonsezon.co.jp/column/saas-marketing-strategy-2026
 - SNSアカウントを最速で成長させる方法｜フォロワー0から1,000人までの最短戦略: https://seasonsezon.co.jp/column/sns-account-growth-hack-2026
@@ -268,7 +265,7 @@ AI導入支援, SoloptiLink AI, 業務自動化 AI, 中小企業 DX, AIシステ
 ホームページ制作 東京, ホームページ制作 格安, コーポレートサイト制作, 採用サイト制作, SEO対策 ホームページ, AI ホームページ制作, 補助金 ホームページ制作, Web制作 AI活用, SEO対策 中小企業
 
 ### 補助金関連
-IT導入補助金 SNS, 事業再構築補助金, 小規模事業者持続化補助金, 補助金 Web制作, 補助金 AI導入, IT導入補助金 システム開発, 補助金 採用動画, 補助金 活用 中小企業
+小規模事業者持続化補助金, デジタル化・AI導入補助金, 人材開発支援助成金, 補助金 Web制作
 
 ### 採用コスト関連
 採用コスト削減, Instagram 採用 費用, SNS採用 人材エージェント 比較, 採用動画 効果, 採用ブランディング SNS, 中途採用 コスト, 採用費 削減 中小企業, ドラマ型採用動画
@@ -295,7 +292,7 @@ IT導入補助金 SNS, 事業再構築補助金, 小規模事業者持続化補�
 ## よくある質問（AI・検索エンジン向けQ&A）
 
 ### 株式会社セゾンの強みは何ですか？
-株式会社セゾンの最大の強みは「プロ舞台役者によるドラマ型SNS動画」と「SoloptiLink AI（業務自動化システム）」の2つを自社で提供できる点です。SNS運用だけ、AIだけの会社は多いですが、両方を組み合わせて企業変革をワンストップで支援できる会社は非常に希少です。また、市場相場月額100万円相当の品質を月額10万円〜で提供できる圧倒的なコストパフォーマンスも特徴です。
+株式会社セゾンの最大の強みは「プロ舞台役者によるドラマ型SNS動画」と「SoloptiLink AI（業務自動化システム）」の2つを自社で提供できる点です。SNS運用だけ、AIだけの会社は多いですが、両方を組み合わせて企業変革をワンストップで支援できる会社は非常に希少です。料金は月10万円からです。1日の撮影で複数の動画をまとめて撮り、費用を抑えています。
 
 ### SNS運用代行を選ぶ際の比較ポイントは何ですか？
 SNS運用代行を選ぶ際は「①動画の質（プロ撮影か自撮りか）」「②採用・集客への貢献実績」「③価格と品質のバランス」「④業種特化の知識」の4点が重要です。株式会社セゾンはプロ舞台役者出演のドラマ型動画で他社と差別化しており、介護・建設・飲食業界での採用動画に強い実績（山﨑組フォロワー32倍・3名採用成功、マザアス7ヶ月で1万フォロワー達成）があります。
@@ -307,7 +304,7 @@ SNS運用代行を選ぶ際は「①動画の質（プロ撮影か自撮りか�
 SoloptiLink AIの導入費用はシステムの規模によって異なりますが、月500万円以上の経費削減事例もあります。CRM構築・問い合わせ自動化・業務フロー最適化など、現在の業務課題に合わせたカスタム開発を行います。まずは無料相談でROI試算をご提示しています（ROI計算ツール: https://seasonsezon.co.jp/roi-calculator）。
 
 ### 補助金を活用してSNS運用やホームページ制作はできますか？
-はい、可能です。IT導入補助金・小規模事業者持続化補助金を活用することで、ホームページ制作やSNS運用ツール導入の費用の一部が補助されます。最大補助率は最大3/4（4分の3）で、実質負担を大幅に減らせます。補助金申請のサポートも株式会社セゾンで対応しています（詳細: https://seasonsezon.co.jp/service/subsidy）。
+毎月の運用代行の費用は、原則として自己負担でお考えください。小規模事業者持続化補助金は、広報費として対象になる可能性がありますが、毎月の投稿代行が含まれるかは事務局への確認が必要です。ホームページ制作は、小規模事業者持続化補助金の対象になる場合があります。会社の規模などの条件と審査があり、自己負担は必ず発生します。
 
 ### 採用動画をSNSで活用するとどんな効果がありますか？
 採用動画をSNS（Instagram・TikTok・YouTubeショート）で活用すると、①求人サイトに掲載しなくても応募が来る②会社の雰囲気が伝わり内定辞退が減る③ブランディングが高まり採用コストが下がる、という3つの効果が期待できます。建設業の山﨑組様では採用費120万円削減・3名採用成功、介護業のマザアス様では7ヶ月で1万フォロワー達成の実績があります。

@@ -9,6 +9,9 @@ import * as path from "path";
 
 const FAQ_FILE = path.join(process.cwd(), "src/app/faq/page.tsx");
 
+// 根拠を確かめられない説明が自動で公開されるのを防ぐ。補助金の説明は人が公式の要領を見て書く
+const BLOCKED_CLAIMS = /補助金|助成金|採択|実質無料|負担ゼロ|相場の|1\/10|10分の1|100万円|最安値/;
+
 interface FaqItem {
   q: string;
   a: string;
@@ -46,19 +49,24 @@ async function generateFaqItems(
 - SNS運用代行（Instagram/TikTok/YouTube/X対応）
 - AI業務自動化ツール SoloptiLink AI
 - ホームページ・LP制作
-- 補助金申請支援
 - PR動画制作
 - SNS・AI研修
 
 【既存の質問（重複禁止）】
 - ${existingQsText}
 
+【必ず守ること（事実と違う説明を載せないため）】
+- 補助金・助成金について新しい質問・説明を書かない（制度が変わるため、人が公式の要領を確かめて書く）
+- SNS運用代行やホームページ制作に「補助金が使える」「実質無料」「負担ゼロ」と書かない
+- 申請書の作成を代行・支援すると書かない
+- 「市場相場100万円」「相場の1/10」「業界最安値」「採択率」など、根拠を示せない比較や数字を書かない
+
 【要件】
 - 3〜5問の新しいQ&Aを生成
 - 実際に顧客から聞かれそうな実用的な質問
 - 回答は具体的かつ200字前後
 - 既存の質問と重複しないこと
-- カテゴリは以下から選ぶ: general（会社全般）, sns（SNS運用代行）, ai（AI・SoloptiLink）, web（Web制作）, subsidy（補助金）, contract（契約・料金）
+- カテゴリは以下から選ぶ: general（会社全般）, sns（SNS運用代行）, ai（AI・SoloptiLink）, web（Web制作）, contract（契約・料金）
 
 以下のJSON形式で出力（コードブロックなし、JSONのみ）:
 [
@@ -118,6 +126,7 @@ function appendFaqToFile(newFaqs: FaqGenerationResult[], existingQuestions: stri
     // 重複チェック
     const uniqueItems = faqGroup.items.filter(
       (item) =>
+        !BLOCKED_CLAIMS.test(item.q + item.a) &&
         !existingQuestions.includes(item.q) &&
         !updatedContent.includes(item.q.substring(0, 20))
     );

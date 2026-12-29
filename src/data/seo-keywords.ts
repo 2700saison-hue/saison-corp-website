@@ -75,11 +75,6 @@ export const SEO_KEYWORDS: SeoKeyword[] = [
     priority: "high",
   },
   {
-    keyword: "DX推進 補助金 中小企業",
-    category: "ai",
-    priority: "medium",
-  },
-  {
     keyword: "AI ツール 経営 自動化",
     category: "ai",
     priority: "medium",
@@ -117,27 +112,7 @@ export const SEO_KEYWORDS: SeoKeyword[] = [
     priority: "low",
   },
 
-  // ===== 補助金カテゴリ =====
-  {
-    keyword: "IT導入補助金 SNS 申請方法",
-    category: "subsidy",
-    priority: "high",
-  },
-  {
-    keyword: "小規模事業者持続化補助金 ホームページ",
-    category: "subsidy",
-    priority: "high",
-  },
-  {
-    keyword: "事業再構築補助金 採択 ポイント",
-    category: "subsidy",
-    priority: "medium",
-  },
-  {
-    keyword: "補助金 デジタル化 2025年",
-    category: "subsidy",
-    priority: "medium",
-  },
+  // 補助金の記事は自動で作らない（人が公式の要領を確かめて書く）
 
   // ===== 採用カテゴリ =====
   {
@@ -175,11 +150,6 @@ export const SEO_KEYWORDS: SeoKeyword[] = [
   {
     keyword: "LINE公式アカウント 集客 活用 中小企業",
     category: "sns",
-    priority: "high",
-  },
-  {
-    keyword: "IT導入補助金 2025 対象 システム",
-    category: "subsidy",
     priority: "high",
   },
   {

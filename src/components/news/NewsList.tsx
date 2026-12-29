@@ -22,11 +22,6 @@ const NEWS_ITEMS: NewsItem[] = [
     category: "press",
   },
   {
-    date: "2026/06/15",
-    title: "IT導入補助金2025の採択支援にて採択率90%超を達成しました",
-    category: "notice",
-  },
-  {
     date: "2026/05/20",
     title: "建設業界向け「採用SNS動画パッケージ」を提供開始しました",
     category: "press",

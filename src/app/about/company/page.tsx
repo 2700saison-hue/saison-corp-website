@@ -73,7 +73,7 @@ const companySchema = {
     "ホームページ制作",
     "動画制作",
     "採用マーケティング",
-    "補助金申請支援",
+    "補助金のご案内",
   ],
   slogan: "行動が、最強の戦略だ。",
   image: "https://seasonsezon.co.jp/images/logos/ogp.png",
@@ -125,7 +125,7 @@ const companyFaqSchema = {
       name: "株式会社セゾンの主な事業は何ですか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "主力事業は①SNS運用代行（Instagram・TikTok・YouTube等）と②AIシステム「SoloptiLink AI」の販売・導入支援の2本柱です。その他、ホームページ制作・LP制作・公式LINE構築・採用動画制作・補助金申請支援なども提供しています。累計導入実績は100社以上で、介護業界での採用費用70%削減、美容業界での月間予約63件増加などの実績があります。",
+        text: "主力事業は①SNS運用代行（Instagram・TikTok・YouTube等）と②AIシステム「SoloptiLink AI」の販売・導入支援の2本柱です。その他、ホームページ制作・LP制作・公式LINE構築・採用動画制作・補助金のご案内なども提供しています。累計導入実績は100社以上で、介護業界での採用費用70%削減、美容業界での月間予約63件増加などの実績があります。",
       },
     },
     {

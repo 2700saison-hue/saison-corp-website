@@ -236,5 +236,11 @@ export const retiredColumns: string[] = [
   "sns-saiyo-kaigo-staff-retention-2026",
   "kensetsu-sns-recruit-dx-2025",
   "saitama-kaigo-sns-saiyo-2026",
-  "kanagawa-kaigo-sns-saiyo-2026"
+  "kanagawa-kaigo-sns-saiyo-2026",
+  // 補助金で運用代行が無料・半額になるという内容、または受付が終わった制度の記事（2026-12-29）
+  "it-hojo-kin-sns",
+  "it-hojyokin-sns-2025",
+  "it-donyu-hojokin-sns-2025",
+  "jigyou-saikouchiku-hojokin-saitaku-points-2025",
+  "jigyou-saikouchiku-hojokin-dx-2025",
 ];

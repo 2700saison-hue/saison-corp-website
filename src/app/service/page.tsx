@@ -29,7 +29,7 @@ const breadcrumbSchema = {
 export const metadata: Metadata = {
   title: "サービス一覧",
   description:
-    "株式会社セゾンのサービス一覧。SoloptiLink AI・ドラマ型SNS動画運用・ホームページ制作・LP制作・PR動画・公式LINE構築・システム開発・補助金申請支援・SNS・AI研修。中小企業から大手企業まで幅広く対応。無料相談受付中。",
+    "株式会社セゾンのサービス一覧。SoloptiLink AI・ドラマ型SNS動画運用・ホームページ制作・LP制作・PR動画・公式LINE構築・システム開発・補助金のご案内・SNS・AI研修。中小企業から大手企業まで幅広く対応。無料相談受付中。",
   keywords: [
     "株式会社セゾン サービス",
     "SNS運用代行",
@@ -145,9 +145,9 @@ const services = [
     icon: Building2,
     image: "/images/services/subsidy.jpg",
     label: "補助金・助成金支援",
-    catch: "最大1,000万円以上の補助金獲得をサポート",
-    desc: "SNS運用・IT導入に活用できる助成金の申請サポート。月10万円→助成金活用で大幅コスト削減。",
-    badge: "お得",
+    catch: "使えそうな制度をご案内します",
+    desc: "社員向けのSNS・AI研修には、国の助成金が使える場合があります。毎月の運用代行の費用は対象外です。",
+    badge: "ご案内",
     color: "#C9A84C",
   },
   {
@@ -222,9 +222,9 @@ const serviceListSchema = {
     {
       "@type": "ListItem",
       position: 8,
-      name: "補助金・助成金申請支援",
+      name: "補助金・助成金のご案内",
       url: "https://seasonsezon.co.jp/service/subsidy",
-      description: "IT導入補助金・事業再構築補助金など最大1,000万円以上の補助金獲得支援",
+      description: "使えそうな補助金・助成金のご案内と、見積書など必要な資料のご用意",
     },
     {
       "@type": "ListItem",

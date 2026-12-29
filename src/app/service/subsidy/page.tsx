@@ -18,16 +18,15 @@ const subsidyServiceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://seasonsezon.co.jp/service/subsidy",
-  name: "補助金・助成金申請支援",
-  alternateName: "IT導入補助金申請支援・事業再構築補助金申請代行",
+  name: "補助金・助成金のご案内",
   provider: {
     "@type": "Organization",
     name: "株式会社セゾン",
     url: "https://seasonsezon.co.jp",
   },
   description:
-    "IT導入補助金・事業再構築補助金・小規模事業者持続化補助金など最大1,000万円以上の補助金獲得をサポート。累計補助金獲得額1億円以上・採択率90%超の実績。",
-  serviceType: "補助金申請支援・助成金コンサルティング",
+    "使えそうな制度のご案内と、当社サービスの見積書など必要な資料の用意をします。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
+  serviceType: "補助金・助成金のご案内",
   areaServed: "JP",
   offers: {
     "@type": "Offer",
@@ -35,17 +34,16 @@ const subsidyServiceSchema = {
     priceSpecification: {
       "@type": "PriceSpecification",
       priceCurrency: "JPY",
-      description: "まずは無料相談。採択後成功報酬型も対応。",
+      description: "初回のご相談は無料です。",
     },
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "補助金申請支援メニュー",
+    name: "ご案内している主な制度",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "IT導入補助金申請支援" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "事業再構築補助金申請支援" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "デジタル化・AI導入補助金（旧IT導入補助金）" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "人材開発支援助成金" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "小規模事業者持続化補助金" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "申請書類作成・採択後フォロー" } },
     ],
   },
 };
@@ -56,157 +54,116 @@ const breadcrumbSchema = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "ホーム", item: "https://seasonsezon.co.jp" },
     { "@type": "ListItem", position: 2, name: "サービス", item: "https://seasonsezon.co.jp/service" },
-    { "@type": "ListItem", position: 3, name: "補助金・助成金申請支援", item: "https://seasonsezon.co.jp/service/subsidy" },
+    { "@type": "ListItem", position: 3, name: "補助金・助成金のご案内", item: "https://seasonsezon.co.jp/service/subsidy" },
   ],
 };
 
 export const metadata: Metadata = {
-  title: "補助金・助成金申請支援",
+  title: "補助金・助成金のご案内",
   description:
-    "SNS運用・ホームページ制作・IT導入に使える補助金・助成金の申請支援。IT導入補助金・事業再構築補助金・小規模事業者持続化補助金など最大1,000万円以上の補助金獲得をサポート。申請書類作成から採択後フォローまで。",
+    "研修・ホームページ制作・システム導入に使えそうな国の補助金・助成金をご案内します。見積書など必要な資料もご用意します。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
   keywords: [
-    "補助金申請支援",
-    "IT導入補助金",
-    "事業再構築補助金",
+    "補助金 中小企業",
+    "助成金 研修",
+    "人材開発支援助成金",
     "小規模事業者持続化補助金",
-    "補助金 SNS運用",
+    "デジタル化・AI導入補助金",
     "補助金 ホームページ制作",
-    "助成金 中小企業",
-    "補助金 IT導入",
     "株式会社セゾン 補助金",
   ],
   alternates: {
     canonical: "https://seasonsezon.co.jp/service/subsidy",
   },
   openGraph: {
-    title: "補助金・助成金申請支援 | 株式会社セゾン",
+    title: "補助金・助成金のご案内 | 株式会社セゾン",
     description:
-      "IT導入補助金・事業再構築補助金など最大1,000万円以上の補助金獲得をサポート。",
+      "研修・ホームページ制作・システム導入に使えそうな国の補助金・助成金をご案内します。見積書など必要な資料もご用意します。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
     url: "https://seasonsezon.co.jp/service/subsidy",
     type: "website",
     images: [{ url: "https://seasonsezon.co.jp/images/logos/ogp.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "補助金・助成金申請支援 | 株式会社セゾン",
-    description: "IT導入補助金・事業再構築補助金など最大1,000万円以上の補助金獲得をサポート。",
+    title: "補助金・助成金のご案内 | 株式会社セゾン",
+    description: "研修・ホームページ制作・システム導入に使えそうな国の補助金・助成金をご案内します。見積書など必要な資料もご用意します。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
     images: ["https://seasonsezon.co.jp/images/logos/ogp.png"],
   },
 };
 
 const subsidyTypes = [
   {
-    icon: Building2,
-    title: "IT導入補助金",
-    desc: "中小企業・小規模事業者のITツール・システム導入費用を最大450万円補助。SoloptiLink AI導入やホームページ制作にも活用可能。",
-    max: "最大450万円",
-  },
-  {
-    icon: TrendingUp,
-    title: "事業再構築補助金",
-    desc: "新市場参入・事業転換・業態転換などに取り組む事業者を最大1億円以上の補助金で支援。DX推進・新規事業立ち上げに最適。",
-    max: "最大1億円+",
+    icon: DollarSign,
+    title: "人材開発支援助成金",
+    desc: "社員向けのSNS・AI研修に使える場合があります。国の「事業展開等リスキリング支援コース」では、中小企業の訓練経費の75%が助成されます（2026年度末までの制度で、条件と審査があります）。研修を始める前の届け出が必要です。",
+    max: "訓練経費の75%",
   },
   {
     icon: FileText,
     title: "小規模事業者持続化補助金",
-    desc: "販路開拓・業務効率化のための取り組みを最大250万円補助。HP制作・SNS広告・チラシ制作など幅広い用途に活用可能。",
-    max: "最大250万円",
+    desc: "ホームページ制作が対象になる場合があります。補助率は2/3以内で、ウェブサイト関連費と広報費はそれぞれ30万円が上限です。どちらか1つだけでは申請できません。第20回の受付は2026年12月15日に終わり、次回の日程は発表を待つ必要があります。",
+    max: "通常 50万円まで",
   },
   {
-    icon: DollarSign,
-    title: "人材開発支援助成金",
-    desc: "従業員のSNS・AI研修に活用できる助成金。研修費の最大75%を助成。株式会社セゾンの研修プログラムに適用可能。",
-    max: "最大75%助成",
+    icon: Building2,
+    title: "デジタル化・AI導入補助金（旧IT導入補助金）",
+    desc: "事務局に登録されたITツールの導入が対象です。通常枠の補助率は1/2以内（条件により2/3以内）です。ホームページ制作は対象外です。当社のサービスが対象になるかは、個別の確認が必要です。",
+    max: "通常枠 450万円まで",
   },
 ];
 
 const benefits = [
   {
     icon: Shield,
-    title: "採択実績のある申請書を作成",
-    desc: "過去の採択事例を分析した申請書作成。採択率を最大化するための構成・表現を熟知しています。",
+    title: "使える・使えないを先にお伝え",
+    desc: "対象にならない費用もはっきりお伝えします。毎月の運用代行の費用は、原則として自己負担でお考えください。",
   },
   {
     icon: Clock,
-    title: "申請から受給まで伴走",
-    desc: "補助金の選定→申請書作成→審査対応→交付申請→実績報告まで、すべての手続きを伴走サポート。",
+    title: "必要な資料をご用意",
+    desc: "見積書や研修のカリキュラムなど、当社サービスについて申請に必要な資料をご用意します。",
   },
   {
     icon: TrendingUp,
-    title: "自社サービスとの組み合わせ",
-    desc: "SNS動画運用・HP制作・AI導入・研修など、補助金を活用して弊社サービスを大幅にお得に導入できます。",
+    title: "申請書は専門家かご自身で",
+    desc: "申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。当社では作成しません。",
   },
 ];
 
 const steps = [
-  { num: "01", title: "無料相談・補助金診断", desc: "現在の事業内容・課題・実施したい施策をヒアリング。最適な補助金・助成金をご提案します。" },
-  { num: "02", title: "申請計画の策定", desc: "採択されやすい事業計画書の構成を設計。補助金の要件に沿った内容に整理します。" },
-  { num: "03", title: "申請書作成・提出", desc: "申請書の作成をサポート。提出前に内容を最終確認し、期限に合わせて申請します。" },
-  { num: "04", title: "交付決定後の事業実施", desc: "採択・交付決定後に対象の施策を実施。補助事業の範囲内で適切に進めます。" },
-  { num: "05", title: "実績報告・補助金受給", desc: "事業完了後の実績報告書の作成をサポート。補助金の受給まで責任を持って伴走します。" },
+  { num: "01", title: "無料相談", desc: "やりたいことと会社の規模をうかがい、使えそうな制度をご案内します。" },
+  { num: "02", title: "条件の確認", desc: "最新の要領で、対象になる費用と締め切りを確かめます。はっきりしない点は、事務局や窓口への確認をお願いします。" },
+  { num: "03", title: "資料のご用意・申請", desc: "当社サービスの見積書などをご用意します。申請書はお客様ご自身か、行政書士・社会保険労務士が作成し、提出します。" },
+  { num: "04", title: "決定のあとに契約・実施", desc: "補助金は、交付が決まる前に契約や支払いをすると対象から外れます。決定を待ってから始めます。研修の助成金は、始める前の届け出が必要です。" },
+  { num: "05", title: "報告・受け取り", desc: "終わったあとに報告書を出し、審査を経てお金が入ります。費用はいったん全額お支払いいただきます。" },
 ];
 
 const faqs = [
   {
     q: "補助金はいつでも申請できますか？",
-    a: "補助金には公募期間があり、申請できるタイミングが限られています。弊社では最新の公募情報を常時把握しており、最適なタイミングをご案内します。",
+    a: "補助金には受付の期間があり、締め切りを過ぎると次の回を待つことになります。最新の日程は、各制度の公式サイトでご確認ください。",
   },
   {
-    q: "補助金を使ってSNS動画運用を始めることはできますか？",
-    a: "はい、小規模事業者持続化補助金などを活用してドラマ型SNS動画運用を導入できるケースがあります。助成金の月10万円前後という費用負担でサービスを開始した事例もあります。",
+    q: "SNS運用代行の費用に補助金は使えますか？",
+    a: "毎月の運用代行の費用は、原則として自己負担でお考えください。小規模事業者持続化補助金は、広報費として対象になる可能性がありますが、毎月の投稿代行が含まれるかは事務局への確認が必要です。",
+  },
+  {
+    q: "申請はどこまで手伝ってもらえますか？",
+    a: "使えそうな制度のご案内と、当社サービスの見積書など必要な資料の用意をします。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
   },
   {
     q: "採択されなかった場合はどうなりますか？",
-    a: "採択保証はできませんが、採択率を高めるための最大限のサポートを行います。不採択の場合は次回公募での再申請や、別の補助金の活用をご提案します。",
+    a: "採択は保証できません。採択されなかった場合の費用は全額自己負担になりますので、補助金がなくても進められる計画でご検討ください。",
   },
 ];
 
 const subsidyFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "SNS運用代行やAI導入に使える補助金はありますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "はい、IT導入補助金（最大450万円）・事業再構築補助金・小規模事業者持続化補助金（最大200万円）などがSNS運用代行・AI導入・ホームページ制作に活用できます。株式会社セゾンでは補助金申請支援も行っており、実質負担ゼロでサービス導入できるケースもあります。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "IT導入補助金でSNS運用代行は対象になりますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "IT導入補助金はITツールの導入費用が対象で、SNS管理ツール・AIシステム・業務効率化ツールなどが対象になります。SNS運用代行の業務委託費は直接の対象外ですが、関連する管理ツール導入費用として申請できるケースがあります。詳しくは無料相談でご確認ください。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "補助金申請の採択率はどのくらいですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "補助金の種類・公募回・事業計画の質によって異なりますが、株式会社セゾンが支援した申請では高い採択率を実現しています。事業計画書の作成から申請手続きまで一貫サポートするため、単独申請より採択確率が上がります。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "補助金申請のサポートに費用はかかりますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "初回相談は無料です。申請サポートの費用は補助金の種類・申請規模により異なります。成功報酬型のご相談も可能です。まずは無料相談でご状況をお聞かせください。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "補助金の申請から受け取りまでどのくらいかかりますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "補助金の種類によって異なりますが、申請から採択通知まで1〜3ヶ月、採択後に事業実施・実績報告・交付申請を経て補助金受取まで6〜12ヶ月程度が目安です。スケジュールを把握したうえで計画的に進めることが重要です。",
-      },
-    },
-  ],
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
 };
 
 export default function SubsidyServicePage() {
@@ -235,18 +192,18 @@ export default function SubsidyServicePage() {
               className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight"
               style={{ fontFamily: "Noto Serif JP, serif" }}
             >
-              最大1,000万円以上の<br />
-              <span className="text-[#C9A84C]">補助金獲得</span>をサポート
+              使える<span className="text-[#C9A84C]">補助金・助成金</span>を<br />
+              ご案内します
             </h1>
             <p className="text-white/50 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
-              SNS運用・IT導入・AI活用に使える補助金・助成金の申請を徹底サポート。<br />
-              月10万円→助成金活用で大幅コスト削減を実現します。
+              社員向けのSNS・AI研修には、国の助成金が使える場合があります。<br />
+              毎月の運用代行の費用は対象外です。
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#CC2222] text-white font-black text-sm tracking-widest rounded hover:bg-[#E53333] transition-all duration-200 hover:shadow-2xl hover:shadow-[#CC2222]/30"
             >
-              無料診断を受ける
+              無料で相談する
               <ArrowRight className="w-4 h-4" />
             </Link>
           </FadeInSection>
@@ -259,11 +216,11 @@ export default function SubsidyServicePage() {
           <FadeInSection>
             <SectionHeader
               eyebrow="SUBSIDIES"
-              title="対応する補助金・助成金"
-              subtitle="IT・SNS・DX・人材育成に関連する主要な補助金・助成金に対応しています。"
+              title="ご案内している主な制度"
+              subtitle="2026年12月時点の内容です。申請の前に、公式の要領で最新の条件をご確認ください。"
             />
           </FadeInSection>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {subsidyTypes.map((s, i) => {
               const Icon = s.icon;
               return (
@@ -296,7 +253,7 @@ export default function SubsidyServicePage() {
           <FadeInSection>
             <SectionHeader
               eyebrow="BENEFITS"
-              title="株式会社セゾンに依頼する理由"
+              title="株式会社セゾンがお手伝いすること"
             />
           </FadeInSection>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -324,18 +281,16 @@ export default function SubsidyServicePage() {
           <FadeInSection>
             <SectionHeader
               eyebrow="COMBINATION"
-              title="補助金×セゾンサービスの活用例"
+              title="当社サービスと制度の対応"
             />
           </FadeInSection>
           <FadeInSection delay={100}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                "IT導入補助金 × SoloptiLink AI導入 → 実質費用を大幅圧縮",
-                "持続化補助金 × ホームページ制作 → Webからの集客を低コストで実現",
-                "持続化補助金 × ドラマ型SNS動画 → 採用・集客コストを助成金でカバー",
-                "人材開発助成金 × SNS・AI研修 → 研修費の最大75%を国が負担",
-                "事業再構築補助金 × 新規事業システム開発 → 大型補助で新規事業を加速",
-                "持続化補助金 × LP制作 → 広告費と合わせて効果的に投資",
+                "SNS・AI研修：人材開発支援助成金が使える場合があります",
+                "ホームページ・LP制作：小規模事業者持続化補助金の対象になる場合があります",
+                "AI・システム導入：登録されたITツールだけが対象です。個別の確認が必要です",
+                "毎月のSNS運用代行：原則として自己負担でお考えください",
               ].map((item) => (
                 <div
                   key={item}
@@ -356,7 +311,7 @@ export default function SubsidyServicePage() {
           <FadeInSection>
             <SectionHeader
               eyebrow="PROCESS"
-              title="申請サポートの流れ"
+              title="ご相談から受け取りまでの流れ"
             />
           </FadeInSection>
           <div className="space-y-5">
@@ -410,16 +365,16 @@ export default function SubsidyServicePage() {
               className="text-white text-3xl sm:text-4xl font-black mb-6"
               style={{ fontFamily: "Noto Serif JP, serif" }}
             >
-              使える補助金があるか、<br />無料で診断します
+              使える制度があるか、<br />無料でご相談ください
             </h2>
             <p className="text-white/70 text-base mb-10 max-w-xl mx-auto">
-              補助金の活用でサービス導入コストを大幅に削減できる可能性があります。まずは無料診断をお申し込みください。
+              条件と審査があり、必ず使えるものではありません。まずはやりたいことをお聞かせください。
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 px-10 py-4 bg-white text-[#CC2222] font-black text-sm tracking-widest rounded hover:bg-[#F8F8F8] transition-all duration-200 hover:shadow-2xl hover:shadow-black/20"
             >
-              無料補助金診断を受ける
+              無料で相談する
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -139,7 +139,7 @@ const features = [
   {
     icon: TrendingUp,
     title: "人材開発助成金の活用",
-    desc: "研修費の最大75%を人材開発支援助成金でカバー可能。補助金サポートと組み合わせて低コストで社内人材を育成。",
+    desc: "国の「事業展開等リスキリング支援コース」では、中小企業の訓練経費の75%が助成されます（2026年度末までの制度で、条件と審査があります）。",
   },
 ];
 
@@ -161,7 +161,7 @@ const faqs = [
   },
   {
     q: "人材開発支援助成金は必ず受給できますか？",
-    a: "申請条件・手続きを正しく行えば高い確率で受給できます。弊社では補助金申請サポートも対応しており、研修とセットでご活用いただくと費用負担を大幅に軽減できます。",
+    a: "必ず受給できるものではありません。条件と審査があり、研修を始める前の届け出が必要です。使えそうな制度のご案内と、当社サービスの見積書など必要な資料の用意をします。申請書はお客様ご自身か、行政書士・社会保険労務士が作成します。",
   },
 ];
 
@@ -427,8 +427,8 @@ export default function TrainingServicePage() {
                     <Award className="w-4 h-4 text-[#CC2222]" />
                   </div>
                   <div>
-                    <p className="text-white font-bold text-sm mb-1">人材開発助成金対象</p>
-                    <p className="text-white/50 text-xs leading-relaxed">人材開発支援助成金の活用で受講費用の最大75%をカバー可能（要申請）</p>
+                    <p className="text-white font-bold text-sm mb-1">国の助成金が使える場合があります</p>
+                    <p className="text-white/50 text-xs leading-relaxed">中小企業は訓練経費の75%（事業展開等リスキリング支援コース・2026年度末まで。条件と審査あり）</p>
                   </div>
                 </div>
               </div>
@@ -463,7 +463,7 @@ export default function TrainingServicePage() {
                 カリキュラム詳細資料（PDF）を無料ダウンロード
               </h4>
               <p className="text-white/50 text-sm mb-7 max-w-lg mx-auto leading-relaxed">
-                6つの研修プログラムすべてのカリキュラム・学習時間・収録コンテンツ一覧を記載した資料を無料でご覧いただけます。助成金申請の際の「訓練計画書」作成にもご活用ください。
+                6つの研修プログラムすべてのカリキュラム・学習時間・収録コンテンツ一覧を記載した資料を無料でご覧いただけます。助成金の届け出に必要な資料としてもお使いいただけます。
               </p>
               <a
                 href="/documents/training-dx-sns-ai.pdf"

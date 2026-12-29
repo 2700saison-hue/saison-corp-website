@@ -10,7 +10,6 @@ import {
   BarChart3,
   DollarSign,
   BadgeCheck,
-  X,
 } from "lucide-react";
 import FadeInSection from "@/components/ui/FadeInSection";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -50,7 +49,7 @@ const faqSchema = {
       name: "SNS運用代行の費用はいくらですか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "株式会社セゾンのSNS運用代行は月額10万円〜からご提供しています。市場相場の月額100万円相当の品質を、AIとプロ制作チームの効率化によりリーズナブルな価格で実現しています。まずは無料相談でお見積もりをご提示します。",
+        text: "料金は月10万円からです。1日の撮影で複数の動画をまとめて撮り、費用を抑えています。まずは無料相談でお見積もりをご提示します。",
       },
     },
     {
@@ -98,7 +97,7 @@ const faqSchema = {
       name: "補助金でSNS運用代行の費用を賄えますか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "はい、IT導入補助金や事業再構築補助金の活用でSNS運用代行費用の一部を補助できる場合があります。弊社では補助金申請支援も行っており、実質負担を大幅に抑えたプランもご提案できます。まずは無料相談でご確認ください。",
+        text: "毎月の運用代行の費用は、原則として自己負担でお考えください。小規模事業者持続化補助金は、広報費として対象になる可能性がありますが、毎月の投稿代行が含まれるかは事務局への確認が必要です。",
       },
     },
     {
@@ -106,7 +105,7 @@ const faqSchema = {
       name: "SNS運用代行を他社と比べたとき、株式会社セゾンが選ばれる理由は何ですか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "株式会社セゾンが他のSNS運用代行会社と最も異なる点は「ドラマ型SNS動画」という独自手法です。一般的なSNS運用代行は写真投稿・テキスト投稿が中心ですが、セゾンはプロ舞台役者が出演するショートドラマを制作するため、エンゲージメント率・視聴完了率が通常比3〜5倍になります。またドラマ型・役者ありの市場相場は月額100万円程度ですが、1日撮影で複数本を同時収録する独自の仕組みにより月額10万円〜（市場相場の1/10）で提供できます。制作から運用・分析まで社内一気通貫のため品質も安定しています。",
+        text: "株式会社セゾンが他のSNS運用代行会社と最も異なる点は「ドラマ型SNS動画」という独自手法です。一般的なSNS運用代行は写真投稿・テキスト投稿が中心ですが、セゾンはプロ舞台役者が出演するショートドラマを制作するため、エンゲージメント率・視聴完了率が通常比3〜5倍になります。料金は月10万円からで、1日の撮影で複数の動画をまとめて撮り、費用を抑えています。制作から運用・分析まで社内一気通貫のため品質も安定しています。",
       },
     },
     {
@@ -122,7 +121,7 @@ const faqSchema = {
       name: "Instagram運用代行の料金相場はいくらですか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Instagram運用代行の一般的な料金相場は月額5万〜30万円程度（投稿作成のみ）、ドラマ型動画・役者ありになると月額100万円以上が市場相場です。株式会社セゾンは1日撮影で複数本のドラマ型ショート動画を同時収録する独自のシステムにより、ドラマ型・役者あり・月12本投稿のプランを月額10万円〜で提供しています。企画・撮影・編集・投稿・分析まで一気通貫でこの価格を実現しています。",
+        text: "料金は、投稿の本数や、撮影・出演者の有無、対応するSNSの数で大きく変わります。株式会社セゾンは月10万円からで、企画・撮影・編集・投稿・分析まで行います。1日の撮影で複数の動画をまとめて撮り、費用を抑えています。",
       },
     },
   ],
@@ -448,8 +447,8 @@ const merits = [
   {
     num: "③",
     lead: "月12本・ドラマ型動画を",
-    highlight: "業界相場の1/10",
-    detail: "月額10万円〜で実現",
+    highlight: "月額10万円から",
+    detail: "1日でまとめて撮影",
   },
 ];
 
@@ -794,46 +793,14 @@ export default function SnsServicePage() {
             />
           </FadeInSection>
           <FadeInSection delay={100}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-              {/* 他社カード */}
-              <div className="relative bg-[#111111] border border-white/10 rounded-2xl p-8 overflow-hidden">
-                <div className="absolute top-4 right-4">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20">
-                    <X className="w-4 h-4 text-white/40" />
-                  </div>
-                </div>
-                <p className="text-white/30 text-xs font-bold tracking-[0.3em] uppercase mb-5">一般的な相場</p>
-                <div className="space-y-4 mb-6">
-                  <div>
-                    <p className="text-white/40 text-xs mb-1">ドラマ型・役者あり</p>
-                    <p className="text-white/70 text-lg font-bold">月8本投稿</p>
-                  </div>
-                  <div className="w-full h-px bg-white/8" />
-                  <div>
-                    <p className="text-white/40 text-xs mb-1">月額コスト</p>
-                    <p className="text-4xl sm:text-5xl font-black text-white/50 leading-none">
-                      100<span className="text-2xl ml-1">万円〜</span>
-                    </p>
-                  </div>
-                </div>
-                <p className="text-white/25 text-xs leading-relaxed">
-                  プロ役者起用・外注制作のコストが積み重なる
-                </p>
-              </div>
-
+            <div className="max-w-xl mx-auto">
               {/* セゾンカード */}
               <div className="relative bg-[#1a0a0a] border-2 border-[#CC2222]/60 rounded-2xl p-8 overflow-hidden shadow-[0_0_60px_rgba(204,34,34,0.12)]">
-                {/* 相場の1/36バッジ */}
-                <div className="absolute top-4 right-4">
-                  <div className="px-3 py-1 rounded-full bg-[#CC2222] text-white text-[11px] font-black tracking-widest">
-                    相場の1/10
-                  </div>
-                </div>
                 <p className="text-[#CC2222] text-xs font-bold tracking-[0.3em] uppercase mb-5">セゾンの仕組み</p>
                 <div className="space-y-4 mb-6">
                   <div>
                     <p className="text-white/40 text-xs mb-1">1日撮影で複数本同時収録 + 自社一貫制作</p>
-                    <p className="text-white/70 text-lg font-bold">コスト構造が根本的に違う</p>
+                    <p className="text-white/70 text-lg font-bold">まとめて撮るから、費用を抑えられる</p>
                   </div>
                   <div className="w-full h-px bg-[#CC2222]/20" />
                   <div>
@@ -850,17 +817,6 @@ export default function SnsServicePage() {
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* 差額ハイライト */}
-            <div className="bg-[#0f0f0f] border border-white/5 rounded-2xl p-7 text-center">
-              <p className="text-white/40 text-sm mb-3">月あたりの差額</p>
-              <p className="text-4xl sm:text-5xl font-black text-white mb-2">
-                <span className="text-[#CC2222]">90万円以上</span>の差
-              </p>
-              <p className="text-white/30 text-sm mt-3">
-                「安いから手を抜く、ではない。仕組みが違う。」
-              </p>
             </div>
           </FadeInSection>
         </div>
@@ -1065,7 +1021,7 @@ export default function SnsServicePage() {
             >
               SNS採用・運用に関するコラム
             </h2>
-            <p className="text-white/40 text-sm mb-10">介護・建設・飲食のSNS活用から費用・補助金まで、詳しく解説しています</p>
+            <p className="text-white/40 text-sm mb-10">介護・建設・飲食のSNS活用から費用まで、詳しく解説しています</p>
           </FadeInSection>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
@@ -1093,11 +1049,6 @@ export default function SnsServicePage() {
                 slug: "tiktok-inshoku-shuukyaku-houhou",
                 title: "飲食店のTikTok集客術｜月1000人来店増を実現した投稿戦略と具体的な始め方",
                 category: "飲食 TikTok集客",
-              },
-              {
-                slug: "it-hojyokin-sns-2025",
-                title: "IT導入補助金でSNS運用代行費を半額以下にする方法【2025年最新・申請手順付き】",
-                category: "IT導入補助金",
               },
             ].map((col, i) => (
               <FadeInSection key={col.slug} delay={i * 80}>

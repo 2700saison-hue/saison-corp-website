@@ -40,7 +40,7 @@ const DOCUMENTS = [
     icon: BookOpen,
     label: "SNS×AI研修",
     title: "AI時代のSNS活用 DX化対応人材育成講座 カリキュラム資料",
-    desc: "Instagram・TikTok・公式LINE・X・YouTube・検索最適化の6プログラムを収録。1名291,000円+税/年間見放題。人材開発助成金対象。",
+    desc: "Instagram・TikTok・公式LINE・X・YouTube・検索最適化の6プログラムを収録。1名291,000円+税/年間見放題。国の助成金が使える場合あり（条件・審査あり）。",
     pages: "カリキュラム資料（26ページ）",
     file: "/documents/training-dx-sns-ai.pdf",
     accent: "#C9A84C",

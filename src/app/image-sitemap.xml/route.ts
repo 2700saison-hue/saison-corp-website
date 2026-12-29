@@ -63,7 +63,7 @@ const imageEntries = [
   {
     loc: `${BASE_URL}/service/subsidy`,
     images: [
-      { loc: `${BASE_URL}/images/services/subsidy.jpg`, title: "補助金・助成金申請支援 | 株式会社セゾン" },
+      { loc: `${BASE_URL}/images/services/subsidy.jpg`, title: "補助金・助成金のご案内 | 株式会社セゾン" },
     ],
   },
   {
