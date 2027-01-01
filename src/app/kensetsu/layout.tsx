@@ -7,9 +7,9 @@ const gothic = Noto_Sans_JP({ weight: ["500", "700", "900"], subsets: ["latin"],
 
 const nav = [
   ["実績", "/kensetsu#jisseki"],
+  ["サービス内容", "/kensetsu#service"],
   ["仕事の分担", "/kensetsu#buntan"],
   ["工程", "/kensetsu#koutei"],
-  ["料金", "/kensetsu#ryoukin"],
   ["読みもの", "/kensetsu#yomimono"],
 ];
 

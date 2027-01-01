@@ -11,7 +11,7 @@ import { kensetsuColumns } from "@/data/kensetsu";
 const URL = "https://seasonsezon.co.jp/kensetsu";
 const TITLE = "建設業のSNS運用代行｜職人・施工管理の採用を支援";
 const DESCRIPTION =
-  "建設会社の採用に向けたSNS運用代行。企画・撮影・編集・投稿・報告まで一括で、月額10万円から。1年間の運用で応募11人・3名採用の実績があります。現場の撮影の注意点も公開。相談無料、全国対応。";
+  "建設会社の採用に向けたSNS運用代行。企画・台本から、現場の撮影、編集、投稿、毎月の報告までまとめて引き受けます。1年間の運用で応募11人・3名採用の実績があります。現場の撮影の注意点も公開。相談無料、全国対応。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -123,12 +123,14 @@ const schedule: [string, number, number, string][] = [
   ["毎月の報告・見直し", 2, 5, "bg-[#2F6B4F]"],
 ];
 
-const estimate = [
-  ["企画・台本", "含む"],
-  ["撮影・編集", "含む"],
-  ["投稿・アカウントの管理", "含む"],
-  ["毎月の報告", "含む"],
-  ["役者の出演・動画の本数", "内容により変動"],
+// [題名, すること, 建設業での進め方]
+const services: [string, string, string][] = [
+  ["企画・台本", "誰に来てほしいかを聞き、動画の題材と台本を作ります。", "現場あるある、道具や技、新人と先輩のやりとりなど、仕事の中から題材を探します。"],
+  ["撮影", "機材を持って、現場や会社に伺います。", "1日にまとめて何本も撮ります。作業の邪魔にならない場所と時間を、先に相談して決めます。"],
+  ["役者の出演", "プロの舞台役者が、御社の仕事をドラマで演じます。", "許可が出ない現場や、社員が顔を出したくないときに使えます。役者の手配もセゾンがします。"],
+  ["編集・字幕", "短く切り、字幕を付けて、最後まで見られる動画に仕上げます。", "お客様の表札や車のナンバー、図面が映っていないかも確かめます。"],
+  ["投稿・アカウントの管理", "InstagramやTikTokなどに投稿し、プロフィールも整えます。", "見た人がLINEや応募の窓口に進める流れを作ります。"],
+  ["毎月の報告・見直し", "見られた数や、LINEの登録、応募の数をお見せします。", "数字が止まっているところを見つけ、次の月の動画を変えます。"],
 ];
 
 const dramas = [
@@ -138,13 +140,14 @@ const dramas = [
 ];
 
 const faqs = [
-  { q: "建設業のSNS運用代行の費用はいくらですか？", a: "株式会社セゾンのSNS運用代行は月額10万円からです。動画の本数や役者の出演の有無で変わるため、始める前にお見積もりを出します。" },
   { q: "現場が忙しくて、撮影に時間を取れません。", a: "1日にまとめて何本も撮ります。現場を止められないときは、事務所や倉庫での撮影、役者が演じる動画に切り替えられます。" },
   { q: "元請けの現場なので、撮影の許可が出るか分かりません。", a: "撮ってよい場所と人を、最初に一緒に確認します。許可が出ない現場は映さず、別の場所で撮る企画にします。" },
   { q: "社員や職人が顔を出したがりません。", a: "顔を出さなくても作れます。手元や道具の撮影、役者が演じるドラマの形を組み合わせます。" },
   { q: "どんな会社が頼めますか？", a: "総合建設、工務店、設備、電気、塗装、足場、土木、解体など、建設業であればご相談いただけます。会社の規模は問いません。" },
   { q: "東京以外でも頼めますか？", a: "全国対応しています。撮影は現場や会社に伺い、打ち合わせはオンラインでもできます。" },
+  { q: "何をどこまで任せられますか？", a: "企画・台本、撮影、編集、投稿、毎月の報告までお任せいただけます。御社にお願いするのは、撮影してよい現場の確認、公開前の確認、面接と採用です。" },
   { q: "必ず採用できますか？", a: "人数や時期はお約束できません。地域や職種、給与などの条件で変わります。毎月の数字をお見せして、止まっているところを直していきます。" },
+  { q: "費用はいくらですか？", a: "月額10万円からです。動画の本数や役者の出演で変わるため、始める前にお見積もりを出します。" },
 ];
 
 const serviceLd = {
@@ -300,10 +303,28 @@ export default function KensetsuPage() {
         </div>
       </section>
 
-      <section id="buntan" className={`${sec} bg-white`}>
+      <section id="service" className={`${sec} bg-white`}>
         <div className={wrap}>
-          <Heading no="4" note="本業の手を止めないように、手のかかるところはセゾンが持ちます。">仕事の分担</Heading>
-          <table className="w-full border-collapse border-2 border-[#15181B] text-center">
+          <Heading no="4" note="企画から毎月の見直しまで、まとめて引き受けます。">サービス内容</Heading>
+          <ol className="grid border-l-2 border-t-2 border-[#15181B] md:grid-cols-2 lg:grid-cols-3">
+            {services.map(([t, a, b], i) => (
+              <li key={t} className="border-b-2 border-r-2 border-[#15181B] p-6">
+                <h3 className="mb-3 flex items-center gap-3 text-xl font-black sm:text-2xl">
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFC800] text-lg tabular-nums">{i + 1}</span>{t}
+                </h3>
+                <p className="font-bold">{a}</p>
+                <p className="mt-2 text-[#4A5157]">{b}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-[#4A5157]">動画の本数や出し方は、御社の採用の予定に合わせて決めます。月額10万円からで、始める前に見積書をお出しします。</p>
+        </div>
+      </section>
+
+      <section id="buntan" className={sec}>
+        <div className={wrap}>
+          <Heading no="5" note="本業の手を止めないように、手のかかるところはセゾンが持ちます。">仕事の分担</Heading>
+          <table className="w-full border-collapse border-2 border-[#15181B] bg-white text-center">
             <thead><tr className="bg-[#15181B] text-white"><th className="p-3 text-left">作業</th><th className="w-[27%] p-3">御社</th><th className="w-[27%] bg-[#FFC800] p-3 text-[#15181B]">セゾン</th></tr></thead>
             <tbody>
               {share.map(([t, a, b]) => (
@@ -318,7 +339,7 @@ export default function KensetsuPage() {
               ))}
             </tbody>
           </table>
-          <div className="mt-12 border-l-[10px] border-[#FFC800] bg-[#F7F7F3] p-6 sm:p-8">
+          <div className="mt-12 border-l-[10px] border-[#FFC800] bg-white p-6 sm:p-8">
             <h3 className="mb-3 text-xl font-black sm:text-2xl">撮影の前に、現場の決まりを確認します</h3>
             <ul className="grid gap-2 sm:grid-cols-2">
               {["発注者・元請けの撮影許可", "ヘルメットなど、必要な装備", "立ち入ってよい場所と時間", "図面・表札・車のナンバーの映り込み"].map((t) => <li key={t} className="flex gap-3 font-bold"><span aria-hidden>■</span>{t}</li>)}
@@ -328,9 +349,9 @@ export default function KensetsuPage() {
         </div>
       </section>
 
-      <section id="koutei" className={sec}>
+      <section id="koutei" className={`${sec} bg-white`}>
         <div className={wrap}>
-          <Heading no="5" note="6か月の場合の例です。時期は、ご相談のうえで決めます。">工程表</Heading>
+          <Heading no="6" note="6か月の場合の例です。時期は、ご相談のうえで決めます。">工程表</Heading>
           <div className="border-2 border-[#15181B] bg-white">
             <div className="grid grid-cols-[7.5em_repeat(6,1fr)] border-b-2 border-[#15181B] bg-[#15181B] text-center text-sm font-bold text-white sm:grid-cols-[14em_repeat(6,1fr)] sm:text-base">
               <span className="p-2 text-left">工程</span>
@@ -343,30 +364,6 @@ export default function KensetsuPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section id="ryoukin" className={`${sec} bg-white`}>
-        <div className={wrap}>
-          <Heading no="6">料金</Heading>
-          <div className="mx-auto max-w-3xl border-2 border-[#15181B] bg-white p-5 sm:p-10">
-            <p className="mb-6 text-center text-2xl font-black tracking-[0.5em]">御見積書<span className="ml-1 align-middle text-sm tracking-normal">（例）</span></p>
-            <p className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b-4 border-double border-[#15181B] pb-3 font-black">
-              <span className="text-lg">SNS運用代行　一式</span>
-              <span className="text-2xl">月額 <span className="text-5xl sm:text-6xl">10</span>万円から</span>
-            </p>
-            <table className="w-full border-collapse">
-              <tbody>
-                {estimate.map(([k, v]) => <tr key={k} className="border-b border-[#15181B]/30"><th scope="row" className="py-3 text-left font-bold">{k}</th><td className="py-3 text-right">{v}</td></tr>)}
-              </tbody>
-            </table>
-            <p className="mt-6 text-sm text-[#4A5157]">金額は、始める前に見積書でお出しします。ご納得いただいてから始めます。</p>
-          </div>
-          <p className="mx-auto mt-6 max-w-3xl text-base"><Link href="/kensetsu/ryokin" className="font-bold underline">月10万円の中身と、見積もりの見方を読む</Link></p>
-          <p className="mx-auto mt-6 max-w-3xl text-base">
-            社員の方向けのSNS・AI研修には、国の助成金が使える場合があります（条件と審査があり、月々の運用代行の費用は対象外です）。
-            <Link href="/service/subsidy" className="font-bold underline">助成金について</Link>
-          </p>
         </div>
       </section>
 

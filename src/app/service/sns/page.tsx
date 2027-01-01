@@ -8,8 +8,6 @@ import {
   Users,
   Play,
   BarChart3,
-  DollarSign,
-  BadgeCheck,
 } from "lucide-react";
 import FadeInSection from "@/components/ui/FadeInSection";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -94,18 +92,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "補助金でSNS運用代行の費用を賄えますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "毎月の運用代行の費用は、原則として自己負担でお考えください。小規模事業者持続化補助金は、広報費として対象になる可能性がありますが、毎月の投稿代行が含まれるかは事務局への確認が必要です。",
-      },
-    },
-    {
-      "@type": "Question",
       name: "SNS運用代行を他社と比べたとき、株式会社セゾンが選ばれる理由は何ですか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "株式会社セゾンが他のSNS運用代行会社と最も異なる点は「ドラマ型SNS動画」という独自手法です。一般的なSNS運用代行は写真投稿・テキスト投稿が中心ですが、セゾンはプロ舞台役者が出演するショートドラマを制作するため、エンゲージメント率・視聴完了率が通常比3〜5倍になります。料金は月10万円からで、1日の撮影で複数の動画をまとめて撮り、費用を抑えています。制作から運用・分析まで社内一気通貫のため品質も安定しています。",
+        text: "株式会社セゾンが他のSNS運用代行会社と最も異なる点は「ドラマ型SNS動画」という独自手法です。一般的なSNS運用代行は写真投稿・テキスト投稿が中心ですが、セゾンはプロ舞台役者が出演するショートドラマを制作するため、エンゲージメント率・視聴完了率が通常比3〜5倍になります。制作から運用・分析まで社内一気通貫のため品質も安定しています。",
       },
     },
     {
@@ -114,14 +104,6 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "求人広告・採用エージェントは「今すぐ転職を考えている人」に届く短期施策です。一方、SNS運用代行は「転職を考えていない潜在層」に会社のブランドを届ける中長期施策です。費用面では求人広告は1採用あたり50〜100万円かかることが多いのに対し、SNS運用代行は月額費用で継続的に複数名の採用チャネルになります。山﨑組様（建設）では月額SNS運用費用で従来の採用費120万円を削減し、3名採用に成功した事例があります。両者を組み合わせるのが理想ですが、採用に困っている業種・企業ほどSNSブランディングが長期的に効果的です。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Instagram運用代行の料金相場はいくらですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "料金は、投稿の本数や、撮影・出演者の有無、対応するSNSの数で大きく変わります。株式会社セゾンは月10万円からで、企画・撮影・編集・投稿・分析まで行います。1日の撮影で複数の動画をまとめて撮り、費用を抑えています。",
       },
     },
   ],
@@ -296,7 +278,6 @@ export const metadata: Metadata = {
     "足立区 SNS運用代行",
     "採用動画 役者あり",
     "ショート動画 採用 効果",
-    "SNS運用代行 料金 比較",
     "Instagram 採用 企業",
     "TikTok 採用動画 会社",
     "ショートドラマ 企業PR",
@@ -446,9 +427,9 @@ const merits = [
   },
   {
     num: "③",
-    lead: "月12本・ドラマ型動画を",
-    highlight: "月額10万円から",
-    detail: "1日でまとめて撮影",
+    lead: "プロの舞台役者が出るドラマ型動画を",
+    highlight: "台本づくりから役者の手配まで",
+    detail: "すべてお任せいただけます",
   },
 ];
 
@@ -464,8 +445,8 @@ const goodPoints = [
 
 const faqs = [
   {
-    q: "なぜそんなに安いのですか？",
-    a: "1日の撮影で複数本を同時収録する独自の仕組みと、自社一貫制作体制により、大幅なコスト削減を実現しています。制作品質は一切妥協せず、プロ舞台役者・専属クルーが担当します。",
+    q: "どこまで任せられますか？",
+    a: "企画・台本、役者の手配、撮影、編集、投稿、分析と改善までお任せいただけます。コメントへの返信も一部対応します。",
   },
   {
     q: "撮影にはどのくらいの時間がかかりますか？",
@@ -514,10 +495,7 @@ export default function SnsServicePage() {
             </p>
             {/* 価格インパクトバッジ */}
             <div className="inline-flex flex-col sm:flex-row items-center gap-3 mb-10 px-6 py-3 rounded-full border border-[#CC2222]/40 bg-[#CC2222]/8 backdrop-blur-sm">
-              <span className="flex items-center gap-1.5 text-[#CC2222] font-black text-sm sm:text-base">
-                <DollarSign className="w-4 h-4" />
-                月額10万円〜
-              </span>
+              <span className="text-white/80 font-bold text-sm">企画から分析まで</span>
               <span className="hidden sm:block w-px h-4 bg-white/20" />
               <span className="text-white/80 font-bold text-sm">月12本投稿</span>
               <span className="hidden sm:block w-px h-4 bg-white/20" />
@@ -782,46 +760,6 @@ export default function SnsServicePage() {
         </div>
       </section>
 
-      {/* ── なぜ月10万円で実現できるのか ── */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-[#080808]">
-        <div className="max-w-5xl mx-auto">
-          <FadeInSection>
-            <SectionHeader
-              eyebrow="WHY SO AFFORDABLE"
-              title="なぜ月10万円で実現できるのか"
-              subtitle="安いから手を抜く、ではない。仕組みが違う。"
-            />
-          </FadeInSection>
-          <FadeInSection delay={100}>
-            <div className="max-w-xl mx-auto">
-              {/* セゾンカード */}
-              <div className="relative bg-[#1a0a0a] border-2 border-[#CC2222]/60 rounded-2xl p-8 overflow-hidden shadow-[0_0_60px_rgba(204,34,34,0.12)]">
-                <p className="text-[#CC2222] text-xs font-bold tracking-[0.3em] uppercase mb-5">セゾンの仕組み</p>
-                <div className="space-y-4 mb-6">
-                  <div>
-                    <p className="text-white/40 text-xs mb-1">1日撮影で複数本同時収録 + 自社一貫制作</p>
-                    <p className="text-white/70 text-lg font-bold">まとめて撮るから、費用を抑えられる</p>
-                  </div>
-                  <div className="w-full h-px bg-[#CC2222]/20" />
-                  <div>
-                    <p className="text-white/40 text-xs mb-1">月額コスト</p>
-                    <p className="text-4xl sm:text-5xl font-black text-[#CC2222] leading-none">
-                      10<span className="text-2xl ml-1">万円〜</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <BadgeCheck className="w-4 h-4 text-[#CC2222] flex-shrink-0" />
-                  <p className="text-white/60 text-xs leading-relaxed">
-                    制作品質は一切妥協なし。プロ舞台役者・専属クルーが担当
-                  </p>
-                </div>
-              </div>
-            </div>
-          </FadeInSection>
-        </div>
-      </section>
-
       {/* GOODポイント */}
       <section className="py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
@@ -1021,29 +959,19 @@ export default function SnsServicePage() {
             >
               SNS採用・運用に関するコラム
             </h2>
-            <p className="text-white/40 text-sm mb-10">介護・建設・飲食のSNS活用から費用まで、詳しく解説しています</p>
+            <p className="text-white/40 text-sm mb-10">建設・飲食のSNS活用や、ドラマ型動画の作り方を解説しています</p>
           </FadeInSection>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              {
-                slug: "kaigo-sns-saiyo-hoho",
-                title: "介護施設のSNS採用活用法｜人材不足を解決した5つの成功事例と始め方",
-                category: "介護 SNS採用",
-              },
               {
                 slug: "kensetsu-sns-saiyo-jirei",
                 title: "建設会社のSNS採用成功事例｜1年間で応募11人・3名採用",
                 category: "建設 SNS採用",
               },
               {
-                slug: "drama-saiyo-doga-hiyo-kouka",
-                title: "ドラマ型採用動画の費用・効果・制作の流れを完全解説【2025年最新】",
-                category: "採用動画 費用",
-              },
-              {
-                slug: "sns-daikou-hiyo-2025",
-                title: "SNS運用代行の費用相場2025年版｜中小企業が失敗しない選び方と比較ポイント",
-                category: "SNS運用代行 費用",
+                slug: "drama-sns-video-effect",
+                title: "ドラマ型SNS動画とは？普通の企業動画との違いと集客効果を解説",
+                category: "ドラマ型動画",
               },
               {
                 slug: "tiktok-inshoku-shuukyaku-houhou",
